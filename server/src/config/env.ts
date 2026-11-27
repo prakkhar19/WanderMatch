@@ -60,7 +60,13 @@ const schema = z
   });
 
 // A blank line such as `SMTP_HOST=` in .env means "not set", so defaults and optionals apply.
-const parsed = schema.safeParse(Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== '')));
+const raw: Record<string, string | undefined> = Object.fromEntries(
+  Object.entries(process.env).filter(([, value]) => value !== ''),
+);
+// On Render the public URL is provided automatically; use it when CLIENT_URL is not set explicitly
+// (single-service deployments, where this server also serves the web app).
+raw.CLIENT_URL ??= raw.RENDER_EXTERNAL_URL;
+const parsed = schema.safeParse(raw);
 if (!parsed.success) {
   const lines = parsed.error.issues.map((i) => `  - ${i.path.join('.') || 'env'}: ${i.message}`);
   console.error(

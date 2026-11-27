@@ -1,6 +1,23 @@
 # Deployment
 
-Target: **frontend on Vercel**, **API on Render** (or any Node host with WebSocket support), **MongoDB Atlas**. Nothing here has been deployed or verified by the authors of this repository — treat it as a checklist to follow and test, not a record of a working production system.
+There are two supported shapes. **Nothing here has been deployed by the authors of this repository** — the single-service build was verified locally in production mode (see "Verified locally" below), but the hosting steps themselves are a checklist to follow and test.
+
+## Recommended: one service (simplest, works in every browser)
+
+The API can serve the built web app itself. One URL serves everything, so session cookies are first-party and Socket.IO needs no cross-site setup. `render.yaml` describes exactly this.
+
+1. **Database** — create a free MongoDB Atlas cluster (section 1 below) and copy its connection string.
+2. **Host** — in Render: _New → Blueprint_, connect the GitHub repository, and when prompted set `MONGODB_URI`. Everything else is pre-filled: build `npm ci --include=dev && npm run build`, start `npm run start`, health check `/api/health`, generated JWT secrets, secure cookies. `CLIENT_URL` is taken from Render's public URL automatically.
+3. **Email (needed for sign-ups to be useful)** — set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`. Without SMTP no verification email can be sent, so new accounts stay unverified and cannot use Unknown Duo or chat.
+4. Open the URL Render gives you, register, verify, then grant yourself admin from the Render shell: `npm run make-admin -w server -- you@example.com`.
+
+Things to know about the free tier: the service sleeps after about 15 minutes without traffic and the next visit takes up to a minute to wake it; profile photos are stored on an ephemeral disk unless Cloudinary is configured; there is no demo data in production (the seed refuses to run there).
+
+**Verified locally:** the production bundle was run with `NODE_ENV=production`, secure cookies and a strict Content-Security-Policy against a throwaway database, and exercised in a browser: landing page, fonts and images, registration, session cookie flags (`HttpOnly; Secure; SameSite=Lax`), dashboard, WebSocket connection, deep-link reload, long-lived asset caching, and 404s for `/api/dev/*` and `/api/test/*`.
+
+## Alternative: frontend on Vercel + API on Render
+
+Use this only with a custom domain (two subdomains of one registrable domain). Sections 2–4 describe it.
 
 ## 1. MongoDB Atlas
 

@@ -1,4 +1,6 @@
+import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -55,7 +57,26 @@ export function createApp() {
     swaggerUi.setup(openApi, { customSiteTitle: 'WanderMatch API' }),
   );
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: {
+        directives: {
+          // Tight by default; the only third parties are the font host and the two image hosts the app uses.
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+          imgSrc: ["'self'", 'data:', 'blob:', 'https://images.unsplash.com', 'https://res.cloudinary.com'],
+          connectSrc: ["'self'", 'ws:', 'wss:'],
+          objectSrc: ["'none'"],
+          frameAncestors: ["'none'"],
+          baseUri: ["'self'"],
+          formAction: ["'self'"],
+        },
+      },
+    }),
+  );
   app.use(
     cors({
       origin: env.CLIENT_URL,
@@ -112,6 +133,35 @@ export function createApp() {
   api.use('/reports', reportRoutes);
   api.use('/admin', adminRoutes);
   app.use('/api', api);
+
+  // Unknown /api paths are JSON 404s and must never fall through to the web app.
+  app.use('/api', notFoundHandler);
+
+  /*
+   * Single-service deployment: when a production build of the client exists
+   * next to the server, serve it from this same origin. Cookies are then
+   * first-party and Socket.IO needs no cross-site configuration.
+   */
+  const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+  if (isProd && fs.existsSync(path.join(clientDist, 'index.html'))) {
+    app.use(
+      express.static(clientDist, {
+        index: false,
+        setHeaders: (res, file) => {
+          // Hashed assets never change; the HTML shell must always be fresh.
+          res.setHeader(
+            'Cache-Control',
+            file.includes(`${path.sep}assets${path.sep}`) ? 'public, max-age=31536000, immutable' : 'no-cache',
+          );
+        },
+      }),
+    );
+    // SPA fallback: every other GET is a client-side route.
+    app.get(/^(?!\/(api|uploads|socket\.io)(\/|$)).*/, (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.sendFile(path.join(clientDist, 'index.html'));
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

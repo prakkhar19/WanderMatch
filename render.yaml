@@ -1,34 +1,40 @@
-# Render Blueprint for the WanderMatch API. Secrets marked sync:false are entered in the dashboard.
+# Render Blueprint — deploys WanderMatch as ONE web service that serves both the
+# web app and the API from a single URL (first-party cookies, no CORS setup).
+# In Render: New → Blueprint → pick this repository → fill in the values marked "sync: false".
 services:
   - type: web
-    name: wandermatch-api
+    name: wandermatch
     runtime: node
-    plan: starter
-    buildCommand: npm ci && npm run build -w server
-    startCommand: npm run start -w server
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
-        value: 20
+        value: 22
+      # The embedded development database is never used in production; skip its binary download.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
       - key: TRUST_PROXY
-        value: 1
+        value: '1'
       - key: COOKIE_SECURE
-        value: true
+        value: 'true'
       - key: COOKIE_SAMESITE
         value: lax
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
+      # CLIENT_URL is taken from Render's own public URL automatically.
+      # Required: MongoDB Atlas connection string, e.g. mongodb+srv://user:pass@cluster.mongodb.net/wandermatch
       - key: MONGODB_URI
         sync: false
-      - key: CLIENT_URL
-        sync: false
-      - key: COOKIE_DOMAIN
-        sync: false
+      # Needed for real verification / password-reset emails (leave blank to skip; see docs/deployment.md)
       - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
         sync: false
       - key: SMTP_USER
         sync: false

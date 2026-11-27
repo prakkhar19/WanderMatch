@@ -131,7 +131,7 @@ npm run build
 NODE_ENV=production node server/dist/server.js   # needs the production env vars
 ```
 
-Step-by-step instructions for Vercel + Render + Atlas, including the cookie/domain requirements, are in `docs/deployment.md`. **This project has not been deployed**; the deployment configuration (`client/vercel.json`, `render.yaml`, `.github/workflows/ci.yml`) is untested.
+The simplest deployment is **one service**: the API also serves the built web app, so a single URL does everything (`render.yaml` is a ready Blueprint for Render + MongoDB Atlas). Step-by-step instructions, including the split Vercel + Render alternative, are in `docs/deployment.md`. **This project has not been deployed**; the single-service build was verified locally in production mode, but the hosting configuration itself is untested.
 
 ## Documentation
 
