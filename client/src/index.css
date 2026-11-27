@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Everything visual in the app is built from these — colours,
+ * type, radii, shadows and motion — so the look stays consistent and can be
+ * re-themed in one place.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Deep navy — text, dark surfaces */
+  --color-ink-950: #0b1524;
+  --color-ink-900: #101d30;
+  --color-ink-800: #1a2b44;
+  --color-ink-700: #2a3f5f;
+  --color-ink-600: #45597a;
+  --color-ink-500: #5f7190;
+  --color-ink-400: #8a99b3;
+  --color-ink-300: #b6c1d4;
+  --color-ink-200: #d9dfe9;
+  --color-ink-100: #edf0f5;
+  --color-ink-50: #f6f8fb;
+
+  /* Warm off-white — page backgrounds */
+  --color-sand-50: #fbf9f5;
+  --color-sand-100: #f5f1ea;
+  --color-sand-200: #ebe5d9;
+  --color-sand-300: #ddd4c3;
+
+  /* Ocean teal — primary */
+  --color-brand-50: #effcf9;
+  --color-brand-100: #cdf6ee;
+  --color-brand-200: #9aebdd;
+  --color-brand-300: #5fd8c8;
+  --color-brand-400: #2ebdad;
+  --color-brand-500: #129e90;
+  --color-brand-600: #0b7f75;
+  --color-brand-700: #0d655f;
+  --color-brand-800: #10514d;
+  --color-brand-900: #114340;
+
+  /* Sunset coral — restrained secondary accent */
+  --color-coral-50: #fff4f1;
+  --color-coral-100: #ffe5de;
+  --color-coral-200: #ffcdc1;
+  --color-coral-300: #ffab97;
+  --color-coral-400: #fb866b;
+  --color-coral-500: #f4694c;
+  --color-coral-600: #de4f31;
+  --color-coral-700: #b83d23;
+
+  --shadow-card: 0 1px 2px rgb(16 29 48 / 0.04), 0 4px 16px rgb(16 29 48 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(16 29 48 / 0.05), 0 16px 40px rgb(16 29 48 / 0.12);
+  --shadow-focus: 0 0 0 3px rgb(18 158 144 / 0.35);
+
+  --radius-card: 1.25rem;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink-800 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink-950;
+    text-wrap: balance;
+  }
+  /* One consistent, clearly visible focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-ink-950);
+  }
+  dialog::backdrop {
+    background: rgb(11 21 36 / 0.55);
+    backdrop-filter: blur(3px);
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-sand-200) 25%, var(--color-sand-100) 37%, var(--color-sand-200) 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .prose-legal h2 {
+    @apply mt-10 mb-3 font-display text-2xl font-semibold;
+  }
+  .prose-legal h3 {
+    @apply mt-6 mb-2 text-lg font-semibold;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply leading-7 text-ink-700;
+  }
+  .prose-legal p {
+    @apply mb-4;
+  }
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-1.5 pl-6;
+  }
+  .prose-legal a {
+    @apply font-medium text-brand-700 underline underline-offset-2;
+  }
+}
+
+/* Respect the user's motion preference everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

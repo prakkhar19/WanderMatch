@@ -1,0 +1,93 @@
+# Deployment
+
+Target: **frontend on Vercel**, **API on Render** (or any Node host with WebSocket support), **MongoDB Atlas**. Nothing here has been deployed or verified by the authors of this repository — treat it as a checklist to follow and test, not a record of a working production system.
+
+## 1. MongoDB Atlas
+
+1. Create a cluster (a replica set — required for transactions) and a database user with read/write on one database.
+2. Allow the API host's egress IPs in _Network Access_.
+3. Copy the SRV connection string into `MONGODB_URI` (include the database name, e.g. `…mongodb.net/wandermatch`).
+4. Indexes are created automatically at startup. Enable backups (see `database-schema.md`).
+
+## 2. Domains and cookies (read this first)
+
+Sessions use cookies, so the browser must treat the site and the API as the **same site**.
+
+**Recommended:** one registrable domain with two subdomains, e.g. `app.example.com` (Vercel) and `api.example.com` (Render):
+
+```
+CLIENT_URL=https://app.example.com
+COOKIE_DOMAIN=.example.com
+COOKIE_SECURE=true
+COOKIE_SAMESITE=lax
+```
+
+**Not recommended:** the default `*.vercel.app` + `*.onrender.com` hostnames are different sites. That requires `COOKIE_SAMESITE=none` (+ `COOKIE_SECURE=true`) and will break in browsers that block third-party cookies (Safari, Firefox strict mode, Chrome with third-party cookies disabled). Use it for a quick demo only.
+
+## 3. API (Render web service)
+
+| Setting           | Value                               |
+| ----------------- | ----------------------------------- |
+| Root directory    | repository root                     |
+| Build command     | `npm ci && npm run build -w server` |
+| Start command     | `npm run start -w server`           |
+| Health check path | `/api/health`                       |
+| Node              | 20 or newer                         |
+
+Environment variables (see `server/.env.example` for all of them):
+
+```
+NODE_ENV=production
+MONGODB_URI=…
+CLIENT_URL=https://app.example.com
+JWT_ACCESS_SECRET=<48+ random bytes>
+JWT_REFRESH_SECRET=<different 48+ random bytes>
+COOKIE_SECURE=true
+COOKIE_SAMESITE=lax
+COOKIE_DOMAIN=.example.com
+TRUST_PROXY=1
+SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / EMAIL_FROM   # required for real email
+CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET  # required for durable profile photos
+```
+
+`render.yaml` in the repository root describes the same service as a Blueprint.
+
+Notes:
+
+- The server refuses to start in production without `MONGODB_URI`, with `COOKIE_SECURE=false`, with identical JWT secrets, or with `E2E_MODE=true`.
+- `TRUST_PROXY=1` makes rate limiting and logs use the real client IP behind Render's proxy.
+- Without SMTP no emails are sent (the API says so honestly); without Cloudinary, photos are written to the instance's ephemeral disk and will disappear on redeploy.
+- The API handles `SIGTERM` gracefully: stops the scheduler, closes sockets and HTTP, disconnects MongoDB.
+- **Scheduled work.** The in-process scheduler runs the expiry sweep every minute while the instance is awake. On hosts that sleep idle instances, also run `npm run job:expire -w server` from a cron job (Render Cron Job, GitHub Actions schedule…) every few minutes. Correctness does not depend on it — expired proposals are refused on access regardless.
+- **Scaling beyond one instance** needs the Socket.IO Redis adapter, sticky sessions and a shared rate-limit store. Not implemented.
+
+## 4. Frontend (Vercel)
+
+| Setting          | Value                                  |
+| ---------------- | -------------------------------------- |
+| Root directory   | `client`                               |
+| Install command  | `cd .. && npm ci`                      |
+| Build command    | `npm run build`                        |
+| Output directory | `dist`                                 |
+| Environment      | `VITE_API_URL=https://api.example.com` |
+
+`client/vercel.json` provides the SPA fallback (all non-asset paths → `index.html`), long-lived caching for hashed assets and basic security headers.
+
+## 5. First run
+
+1. Open the site, register, verify your email.
+2. Grant yourself admin from a shell with the production env loaded: `npm run make-admin -w server -- you@example.com`.
+3. **Never run `npm run seed` against production** — it refuses when `NODE_ENV=production`, and its accounts have public passwords.
+
+## 6. Verify after deploying
+
+- `GET https://api.example.com/api/health` → `200`, `"database":"connected"`.
+- Register → verification email arrives → verify → log out → log in.
+- In DevTools: `wm_at` / `wm_rt` cookies are `HttpOnly; Secure; SameSite=Lax; Domain=.example.com`.
+- Two accounts create compatible Unknown Duo requests → both get a proposal → chat is locked until both accept → messages arrive live (WebSocket connected in the Network tab).
+- Reload a deep link such as `/trips` (SPA fallback works).
+- `/api/dev/outbox` and `/api/test/*` return 404.
+
+## 7. CI
+
+`.github/workflows/ci.yml` runs lint, type-check, server tests, client tests, both production builds and the Playwright suite on pushes and pull requests. It is provided as a file only; it has not been run on GitHub.
