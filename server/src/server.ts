@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { createApp } from './app';
 import { connectDatabase, disconnectDatabase } from './config/db';
-import { env, smtpConfigured } from './config/env';
+import { emailConfigured, env } from './config/env';
 import { logger } from './config/logger';
 import { startScheduler } from './jobs/scheduler';
 import { ensureDestinations } from './services/destination.service';
@@ -20,10 +20,10 @@ async function main() {
   server.listen(env.PORT, () => {
     logger.info(`WanderMatch API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
     logger.info(`API docs: http://localhost:${env.PORT}/api/docs`);
-    if (!smtpConfigured)
+    if (!emailConfigured)
       logger.warn(
         env.NODE_ENV === 'production'
-          ? 'SMTP is not configured: emails will NOT be sent.'
+          ? 'No email provider is configured (BREVO_API_KEY or SMTP_*): emails will NOT be sent.'
           : `SMTP is not configured: emails are captured at http://localhost:${env.PORT}/api/dev/outbox instead of being sent.`,
       );
   });

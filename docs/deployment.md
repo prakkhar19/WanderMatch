@@ -8,7 +8,9 @@ The API can serve the built web app itself. One URL serves everything, so sessio
 
 1. **Database** — create a free MongoDB Atlas cluster (section 1 below) and copy its connection string.
 2. **Host** — in Render: _New → Blueprint_, connect the GitHub repository, and when prompted set `MONGODB_URI`. Everything else is pre-filled: build `npm ci --include=dev && npm run build`, start `npm run start`, health check `/api/health`, generated JWT secrets, secure cookies. `CLIENT_URL` is taken from Render's public URL automatically.
-3. **Email (needed for sign-ups to be useful)** — set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`. Without SMTP no verification email can be sent, so new accounts stay unverified and cannot use Unknown Duo or chat.
+3. **Email (needed for sign-ups to be useful)** — without it no verification email can be sent, so new accounts stay unverified and cannot use Unknown Duo or chat.
+   - **Render free plan:** outbound SMTP ports (25, 465, 587) are blocked, so SMTP providers such as Gmail cannot be reached. Use Brevo's HTTPS API instead: create a Brevo account, verify a sender address, create an API key, then set `BREVO_API_KEY` and `EMAIL_FROM` (for example `WanderMatch <you@gmail.com>`, matching the verified sender).
+   - **Paid plans:** either Brevo as above, or SMTP via `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`.
 4. Open the URL Render gives you, register, verify, then grant yourself admin from the Render shell: `npm run make-admin -w server -- you@example.com`.
 
 Things to know about the free tier: the service sleeps after about 15 minutes without traffic and the next visit takes up to a minute to wake it; profile photos are stored on an ephemeral disk unless Cloudinary is configured; there is no demo data in production (the seed refuses to run there).

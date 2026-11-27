@@ -28,6 +28,8 @@ const schema = z
     SMTP_USER: optional,
     SMTP_PASSWORD: optional,
     EMAIL_FROM: z.string().default('WanderMatch <no-reply@wandermatch.local>'),
+    /** Brevo transactional email over HTTPS — for hosts that block outbound SMTP ports (e.g. Render free). Takes priority over SMTP. */
+    BREVO_API_KEY: optional,
     CLOUDINARY_CLOUD_NAME: optional,
     CLOUDINARY_API_KEY: optional,
     CLOUDINARY_API_SECRET: optional,
@@ -79,6 +81,9 @@ export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 export const isTest = env.NODE_ENV === 'test';
 export const smtpConfigured = Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASSWORD);
+export const brevoConfigured = Boolean(env.BREVO_API_KEY);
+/** True when some real delivery channel exists. */
+export const emailConfigured = smtpConfigured || brevoConfigured;
 export const cloudinaryConfigured = Boolean(
   env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET,
 );

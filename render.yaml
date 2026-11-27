@@ -31,7 +31,10 @@ services:
       # Required: MongoDB Atlas connection string, e.g. mongodb+srv://user:pass@cluster.mongodb.net/wandermatch
       - key: MONGODB_URI
         sync: false
-      # Needed for real verification / password-reset emails (leave blank to skip; see docs/deployment.md)
+      # Email. Render's FREE plan blocks outbound SMTP ports, so on the free plan use Brevo's HTTPS API:
+      # set BREVO_API_KEY and EMAIL_FROM (a sender verified in Brevo). The SMTP_* values only work on paid plans.
+      - key: BREVO_API_KEY
+        sync: false
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT

@@ -1,5 +1,5 @@
 import nodemailer, { type Transporter } from 'nodemailer';
-import { env, isProd, smtpConfigured } from '../config/env';
+import { brevoConfigured, emailConfigured, env, isProd, smtpConfigured } from '../config/env';
 import { logger } from '../config/logger';
 
 export interface OutboxEmail {
@@ -22,8 +22,9 @@ let counter = 0;
 let transporter: Transporter | null = null;
 
 export type EmailDelivery = 'smtp' | 'dev-outbox' | 'not-configured';
+/** 'smtp' means "really delivered by a mail provider" (SMTP or the HTTPS API). */
 export const emailDeliveryMode = (): EmailDelivery =>
-  smtpConfigured ? 'smtp' : isProd ? 'not-configured' : 'dev-outbox';
+  emailConfigured ? 'smtp' : isProd ? 'not-configured' : 'dev-outbox';
 export const getOutbox = () => [...outbox].reverse();
 export const clearOutbox = () => {
   outbox.length = 0;
@@ -35,6 +36,10 @@ function getTransporter(): Transporter {
     port: env.SMTP_PORT,
     secure: env.SMTP_PORT === 465,
     auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
+    // Fail fast if the host blocks SMTP, instead of hanging a sign-up for minutes.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
   return transporter;
 }
@@ -52,6 +57,33 @@ function layout(heading: string, paragraphs: string[], cta?: { label: string; ur
   return `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px"><p style="font-weight:700;color:#0f766e;margin:0 0 20px">WanderMatch</p><h1 style="font-size:20px;color:#0f172a;margin:0 0 16px">${escapeHtml(heading)}</h1>${body}${button}<p style="font-size:12px;color:#94a3b8;margin-top:32px">You are receiving this because of activity on your WanderMatch account.</p></div>`;
 }
 
+/** Splits `Name <address>` (or a bare address) into the parts mail APIs expect. */
+export function parseSender(from: string): { name: string; email: string } {
+  const match = /^\s*(.*?)\s*<([^<>\s]+@[^<>\s]+)>\s*$/.exec(from);
+  if (match) return { name: match[1]!.replace(/^"|"$/g, '') || 'WanderMatch', email: match[2]! };
+  return { name: 'WanderMatch', email: from.trim() };
+}
+
+/** Sends through Brevo's transactional API (HTTPS, port 443) — works where SMTP ports are blocked. */
+async function sendViaBrevo(to: string, subject: string, text: string, html: string): Promise<void> {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY!, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: parseSender(env.EMAIL_FROM),
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+      textContent: text,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => '')).slice(0, 300);
+    throw new Error(`Email provider rejected the message (${res.status}): ${detail}`);
+  }
+}
+
 /** Returns how the message was handled. Throws only when real SMTP delivery fails. */
 export async function sendEmail(input: {
   to: string;
@@ -63,6 +95,10 @@ export async function sendEmail(input: {
   const text = [...input.paragraphs, input.cta ? `${input.cta.label}: ${input.cta.url}` : '']
     .filter(Boolean)
     .join('\n\n');
+  if (brevoConfigured) {
+    await sendViaBrevo(input.to, input.subject, text, layout(input.heading, input.paragraphs, input.cta));
+    return 'smtp';
+  }
   if (smtpConfigured) {
     await getTransporter().sendMail({
       from: env.EMAIL_FROM,
