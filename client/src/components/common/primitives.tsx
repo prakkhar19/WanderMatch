@@ -5,6 +5,7 @@ import type { PageMeta, PublicUser } from '@wandermatch/shared';
 import { ApiError, assetUrl } from '@/lib/api';
 import { cn, initials } from '@/lib/format';
 import { Button } from './Button';
+import { CountUp } from './Motion';
 
 /* ------------------------------------------------------------------- Card */
 
@@ -12,8 +13,8 @@ export function Card({ className, interactive, ...rest }: HTMLAttributes<HTMLDiv
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-card)] border border-ink-100 bg-white shadow-card',
-        interactive && 'transition duration-200 hover:-translate-y-0.5 hover:shadow-lift',
+        'rounded-[var(--radius-card)] bg-white shadow-card ring-1 ring-black/[0.04]',
+        interactive && 'hover-lift',
         className,
       )}
       {...rest}
@@ -25,11 +26,11 @@ export function Card({ className, interactive, ...rest }: HTMLAttributes<HTMLDiv
 
 export type Tone = 'neutral' | 'brand' | 'coral' | 'success' | 'warning' | 'danger' | 'info' | 'dark';
 const tones: Record<Tone, string> = {
-  neutral: 'bg-ink-100 text-ink-700',
-  brand: 'bg-brand-100 text-brand-800',
-  coral: 'bg-coral-100 text-coral-700',
+  neutral: 'bg-ink-900/6 text-ink-700',
+  brand: 'bg-brand-600/10 text-brand-700',
+  coral: 'bg-coral-500/12 text-coral-700',
   success: 'bg-emerald-100 text-emerald-800',
-  warning: 'bg-amber-100 text-amber-900',
+  warning: 'bg-sun-400/25 text-amber-900',
   danger: 'bg-red-100 text-red-800',
   info: 'bg-sky-100 text-sky-800',
   dark: 'bg-ink-900 text-white',
@@ -49,7 +50,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] leading-none font-semibold',
         tones[tone],
         className,
       )}
@@ -84,7 +85,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand-500 to-brand-700 font-semibold text-white ring-2 ring-white',
+        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-sunrise font-semibold text-white ring-2 ring-white',
         avatarSizes[size],
         className,
       )}
@@ -101,11 +102,11 @@ export function Avatar({
 /* -------------------------------------------------------------- SafeImage */
 
 const GRADIENTS = [
-  'from-brand-600 via-brand-500 to-sky-500',
-  'from-ink-800 via-brand-700 to-brand-500',
-  'from-coral-500 via-coral-400 to-amber-300',
-  'from-sky-700 via-brand-600 to-emerald-400',
-  'from-ink-900 via-ink-700 to-coral-500',
+  'from-[#ff7a3d] via-[#ff3d77] to-[#7a5cff]',
+  'from-[#0a84ff] via-[#5e5ce6] to-[#bf5af2]',
+  'from-[#1d1d1f] via-[#3a3a5c] to-[#0a84ff]',
+  'from-[#ff9f0a] via-[#ff5a36] to-[#ff3d77]',
+  'from-[#30d158] via-[#0a84ff] to-[#5e5ce6]',
 ];
 
 /**
@@ -190,7 +191,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function CardGridSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading">
+    <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-white">
           <Skeleton className="h-44 rounded-none" />
@@ -254,14 +255,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center rounded-[var(--radius-card)] border border-dashed border-ink-200 bg-white/60 px-6 py-14 text-center',
+        'flex flex-col items-center rounded-[var(--radius-card)] bg-white px-6 py-16 text-center shadow-card ring-1 ring-black/[0.04]',
         className,
       )}
     >
-      <span className="mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+      <span className="mb-5 inline-flex size-16 animate-float items-center justify-center rounded-[1.4rem] bg-sunrise text-white shadow-[0_18px_40px_-14px_rgb(255_61_119/0.7)]">
         <Icon className="size-7" aria-hidden />
       </span>
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <p className="font-display text-2xl font-bold text-ink-900">{title}</p>
       {description && <p className="mt-1.5 max-w-md text-sm leading-6 text-ink-600">{description}</p>}
       {action && <div className="mt-6 flex flex-wrap justify-center gap-3">{action}</div>}
     </div>
@@ -290,7 +291,9 @@ export function ErrorState({
         className,
       )}
     >
-      <h3 className="text-lg font-semibold">{title ?? (notFound ? 'We could not find that' : 'That did not load')}</h3>
+      <p className="text-lg font-semibold text-ink-900">
+        {title ?? (notFound ? 'We could not find that' : 'That did not load')}
+      </p>
       <p className="mt-1.5 max-w-md text-sm leading-6 text-ink-700">
         {notFound ? 'It may have been removed, or you may not have access to it.' : message}
       </p>
@@ -372,11 +375,11 @@ export function PageHeader({
   eyebrow?: ReactNode;
 }) {
   return (
-    <header className="mb-7">
+    <header className="mb-10 animate-rise">
       {back && (
         <Link
           to={back.to}
-          className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-ink-600 hover:text-brand-700"
+          className="label-mono -ml-2 mb-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 transition-colors hover:text-ink-900"
         >
           <ChevronLeft className="size-4" aria-hidden />
           {back.label}
@@ -385,8 +388,8 @@ export function PageHeader({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           {eyebrow && <div className="mb-2">{eyebrow}</div>}
-          <h1 className="font-display text-3xl font-semibold sm:text-4xl">{title}</h1>
-          {subtitle && <p className="mt-2 max-w-2xl text-ink-600">{subtitle}</p>}
+          <h1 className="font-display text-4xl leading-[1.04] font-bold sm:text-6xl">{title}</h1>
+          {subtitle && <p className="mt-2 max-w-2xl text-lg leading-7 text-ink-500">{subtitle}</p>}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2.5">{actions}</div>}
       </div>
@@ -443,7 +446,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="mb-6 flex gap-1 overflow-x-auto rounded-full border border-ink-100 bg-white p-1 shadow-card sm:inline-flex"
+      className="mb-7 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink-900/6 p-1"
     >
       {items.map((item) => (
         <button
@@ -453,13 +456,20 @@ export function Tabs<T extends string>({
           aria-selected={value === item.id}
           onClick={() => onChange(item.id)}
           className={cn(
-            'flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition',
-            value === item.id ? 'bg-ink-900 text-white' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900',
+            'flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-300',
+            value === item.id
+              ? 'bg-white text-ink-900 shadow-[0_2px_10px_-2px_rgb(0_0_0/0.18)]'
+              : 'text-ink-500 hover:text-ink-900',
           )}
         >
           {item.label}
           {item.count !== undefined && item.count > 0 && (
-            <span className={cn('rounded-full px-1.5 text-xs', value === item.id ? 'bg-white/20' : 'bg-ink-100')}>
+            <span
+              className={cn(
+                'rounded-full px-1.5 text-[11px]',
+                value === item.id ? 'bg-ink-900 text-white' : 'bg-ink-900/10',
+              )}
+            >
               {item.count}
             </span>
           )}
@@ -487,19 +497,26 @@ export function StatCard({
   tone?: 'brand' | 'coral' | 'ink';
 }) {
   const iconTone = {
-    brand: 'bg-brand-50 text-brand-700',
-    coral: 'bg-coral-50 text-coral-700',
-    ink: 'bg-ink-100 text-ink-700',
+    brand: 'from-[#0a84ff] to-[#5e5ce6]',
+    coral: 'from-[#ff7a3d] to-[#ff3d77]',
+    ink: 'from-[#3a3a3c] to-[#000000]',
   }[tone];
   const body = (
-    <Card interactive={Boolean(to)} className="flex h-full items-center gap-4 p-5">
-      <span className={cn('inline-flex size-12 shrink-0 items-center justify-center rounded-2xl', iconTone)}>
-        <Icon className="size-6" aria-hidden />
+    <Card interactive={Boolean(to)} className="flex h-full flex-col justify-between gap-5 p-5 sm:p-6">
+      <span
+        className={cn(
+          'inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white',
+          iconTone,
+        )}
+      >
+        <Icon className="size-5" aria-hidden />
       </span>
       <div className="min-w-0">
-        <p className="text-2xl leading-tight font-bold text-ink-950">{value}</p>
-        <p className="truncate text-sm text-ink-600">{label}</p>
-        {hint && <p className="mt-0.5 truncate text-xs text-ink-500">{hint}</p>}
+        <p className="font-display text-5xl leading-none font-bold text-ink-900 sm:text-6xl">
+          {typeof value === 'number' ? <CountUp value={value} /> : value}
+        </p>
+        <p className="mt-2 text-sm font-medium text-ink-500">{label}</p>
+        {hint && <p className="mt-0.5 truncate text-xs text-ink-400">{hint}</p>}
       </div>
     </Card>
   );

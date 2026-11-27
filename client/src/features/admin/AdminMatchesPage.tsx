@@ -26,7 +26,7 @@ export default function AdminMatchesPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-display text-3xl font-semibold">Matches</h1>
+      <h1 className="mb-6 font-display text-3xl font-bold">Matches</h1>
       <div className="mb-5 max-w-xs">
         <SelectField
           label="Match status"

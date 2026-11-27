@@ -39,7 +39,7 @@ export default function AdminTripsPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-display text-3xl font-semibold">Trips</h1>
+      <h1 className="mb-6 font-display text-3xl font-bold">Trips</h1>
       <FilterBar>
         <TextField
           label="Search trips"

@@ -54,7 +54,7 @@ function Section({
     <Card className="p-6 sm:p-8">
       <section aria-labelledby={id}>
         <div className="flex items-start gap-4">
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
             <Icon className="size-5" aria-hidden />
           </span>
           <div>
@@ -222,7 +222,7 @@ function RegionalSection() {
       title="Currency and timezone"
       description="Your default currency for budgets, and the timezone used for message and notification times."
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="stagger grid gap-5 sm:grid-cols-2">
         <SelectField
           label="Default currency"
           value={me.settings.currency}

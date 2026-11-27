@@ -6,7 +6,7 @@ export default function TermsPage() {
   return (
     <article className="container-page max-w-3xl py-14 lg:py-20">
       <p className="text-sm font-bold tracking-widest text-brand-700 uppercase">Legal</p>
-      <h1 className="mt-3 font-display text-5xl font-semibold">Terms of use</h1>
+      <h1 className="mt-3 font-display text-5xl font-bold">Terms of use</h1>
       <p className="mt-4 text-ink-600">
         A plain-language summary of the rules for using WanderMatch. These terms describe how the product works today;
         they are not a substitute for legal advice.

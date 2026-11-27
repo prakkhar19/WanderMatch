@@ -114,8 +114,8 @@ export default function AdminOverviewPage() {
   const o = overview.data;
   return (
     <>
-      <h1 className="mb-6 font-display text-3xl font-semibold">Overview</h1>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <h1 className="mb-6 font-display text-3xl font-bold">Overview</h1>
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Registered users" value={o.users} icon={Users} to="/admin/users" />
         <StatCard label="Active in last 30 days" value={o.activeUsers} icon={UserCheck} tone="ink" />
         <StatCard label="Trips" value={o.trips} icon={Map} to="/admin/trips" hint={`${o.completedTrips} completed`} />

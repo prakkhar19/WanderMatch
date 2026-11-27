@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <article className="container-page max-w-3xl py-14 lg:py-20">
       <p className="text-sm font-bold tracking-widest text-brand-700 uppercase">Legal</p>
-      <h1 className="mt-3 font-display text-5xl font-semibold">Privacy policy</h1>
+      <h1 className="mt-3 font-display text-5xl font-bold">Privacy policy</h1>
       <p className="mt-4 text-ink-600">
         What we collect, why, who can see it and how long we keep it — written to match how WanderMatch actually works.
         We do not claim certification under any specific privacy regulation.

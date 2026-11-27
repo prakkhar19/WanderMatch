@@ -111,7 +111,7 @@ export default function DestinationPage() {
         {d.imageCredit && <figcaption className="mt-2 text-right text-xs text-ink-500">{d.imageCredit}</figcaption>}
       </figure>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="stagger grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card className="p-6">
             <h2 className="mb-2 text-lg font-semibold">About {d.name}</h2>
@@ -124,7 +124,7 @@ export default function DestinationPage() {
               ))}
             </div>
           </Card>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="stagger grid gap-6 sm:grid-cols-2">
             <ListCard icon={Landmark} title="Top attractions" items={d.attractions} />
             <ListCard icon={Tent} title="Suggested activities" items={d.activities} />
           </div>
@@ -153,20 +153,20 @@ export default function DestinationPage() {
             <p className="mb-4 text-xs font-semibold tracking-wide text-coral-700 uppercase">
               Estimate — not a live price
             </p>
-            <dl className="space-y-3">
+            <ul className="space-y-3">
               {tiers.map((t) => (
-                <div
+                <li
                   key={t.label}
-                  className="flex items-start justify-between gap-3 border-b border-ink-100 pb-3 last:border-0 last:pb-0"
+                  className="flex items-start justify-between gap-3 border-b border-ink-900/8 pb-3 last:border-0 last:pb-0"
                 >
                   <div>
-                    <dt className="text-sm font-semibold text-ink-900">{t.label}</dt>
+                    <p className="text-sm font-semibold text-ink-900">{t.label}</p>
                     <p className="text-xs text-ink-500">{t.note}</p>
                   </div>
-                  <dd className="shrink-0 text-sm font-bold text-ink-950">{money(t.value, d.budgetCurrency)}</dd>
-                </div>
+                  <p className="shrink-0 text-sm font-bold text-ink-950">{money(t.value, d.budgetCurrency)}</p>
+                </li>
               ))}
-            </dl>
+            </ul>
             <p className="mt-4 flex gap-2 text-xs leading-5 text-ink-500">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               Rough per-person, per-day planning figures curated by our team. Real costs vary by season and choices, and
@@ -177,7 +177,7 @@ export default function DestinationPage() {
       </div>
 
       <section aria-labelledby="related-trips" className="mt-12">
-        <h2 id="related-trips" className="mb-4 font-display text-2xl font-semibold">
+        <h2 id="related-trips" className="mb-4 font-display text-2xl font-bold">
           Public trips to {d.name}
         </h2>
         {trips.isLoading ? (
@@ -198,7 +198,7 @@ export default function DestinationPage() {
             }
           />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {trips.data!.items.map((t) => (
               <TripCard key={t.id} trip={t} />
             ))}

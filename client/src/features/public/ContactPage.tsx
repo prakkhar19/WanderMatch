@@ -24,7 +24,7 @@ export default function ContactPage() {
     <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_1.2fr] lg:py-20">
       <div>
         <p className="text-sm font-bold tracking-widest text-brand-700 uppercase">Contact</p>
-        <h1 className="mt-3 font-display text-5xl font-semibold">Talk to the team</h1>
+        <h1 className="mt-3 font-display text-5xl font-bold">Talk to the team</h1>
         <p className="mt-5 text-lg leading-8 text-ink-600">
           Questions, feedback, partnership ideas or a problem with your account — write to us and a person will read it.
         </p>
@@ -74,7 +74,7 @@ export default function ContactPage() {
           </div>
         ) : (
           <form noValidate className="space-y-5" onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="stagger grid gap-5 sm:grid-cols-2">
               <TextField
                 label="Your name"
                 autoComplete="name"

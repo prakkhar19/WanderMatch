@@ -76,11 +76,11 @@ export default function DashboardPage() {
 
   return (
     <>
-      <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-brand-700">{greeting}</p>
-          <h1 className="mt-1 font-display text-3xl font-semibold sm:text-4xl">
-            Where to next, {me.name.split(' ')[0]}?
+          <p className="label-mono">{greeting}</p>
+          <h1 className="mt-3 font-display text-5xl leading-[1] font-bold sm:text-7xl">
+            Where to next, <span className="text-gradient">{me.name.split(' ')[0]}?</span>
           </h1>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -110,7 +110,7 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <section aria-label="Your activity" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Your activity" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Trips" value={counts.trips} icon={Map} to="/trips" />
         <StatCard
           label="Active Duo requests"
@@ -133,7 +133,7 @@ export default function DashboardPage() {
 
       {me.profileCompletion < 80 && (
         <Card className="mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
             <UserRound className="size-6" aria-hidden />
           </span>
           <div className="flex-1">
@@ -187,7 +187,7 @@ export default function DashboardPage() {
             action={<ButtonLink to="/trips/create">Plan a trip</ButtonLink>}
           />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="stagger grid gap-5 sm:grid-cols-2">
             {upcomingTrips.map((t) => (
               <TripCard key={t.id} trip={t} />
             ))}
@@ -198,7 +198,7 @@ export default function DashboardPage() {
       <section className="mt-10 overflow-hidden rounded-[var(--radius-card)] bg-ink-950 p-6 text-white sm:p-9">
         <div className="max-w-2xl">
           <p className="text-sm font-bold tracking-widest text-brand-300 uppercase">Unknown Duo</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
             One compatible stranger. Same place, same dates.
           </h2>
           <p className="mt-3 leading-7 text-ink-300">
@@ -233,7 +233,7 @@ export default function DashboardPage() {
               Explore all
             </ButtonLink>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {recommendedDestinations.map((d) => (
               <DestinationCard key={d.id} destination={d} />
             ))}

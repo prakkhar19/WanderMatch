@@ -429,7 +429,7 @@ function Thread({ matchId, conversation }: { matchId: string; conversation: Conv
       aria-label={partner ? `Conversation with ${partner.name}` : 'Conversation'}
       className="flex h-full min-h-0 flex-col"
     >
-      <header className="flex items-center gap-3 border-b border-ink-100 px-3 py-3 sm:px-5">
+      <header className="flex items-center gap-3 border-b border-ink-900/8 px-3 py-3 sm:px-5">
         <Link
           to="/chat"
           aria-label="Back to conversations"
@@ -550,7 +550,7 @@ function Thread({ matchId, conversation }: { matchId: string; conversation: Conv
                           'rounded-2xl px-3.5 py-2 text-[15px] leading-6 break-words whitespace-pre-wrap',
                           mine
                             ? 'rounded-br-md bg-brand-600 text-white'
-                            : 'rounded-bl-md border border-ink-100 bg-white text-ink-900',
+                            : 'rounded-bl-md border border-ink-900/8 bg-white text-ink-900',
                         )}
                       >
                         <span className="sr-only">{mine ? 'You: ' : `${partner?.name ?? 'Partner'}: `}</span>
@@ -632,13 +632,13 @@ function Thread({ matchId, conversation }: { matchId: string; conversation: Conv
           </div>
 
           {readOnly ? (
-            <p className="flex items-center justify-center gap-2 border-t border-ink-100 bg-ink-50 px-4 py-4 text-center text-sm text-ink-700">
+            <p className="flex items-center justify-center gap-2 border-t border-ink-900/8 bg-ink-50 px-4 py-4 text-center text-sm text-ink-700">
               <Lock className="size-4 shrink-0" aria-hidden />
               {closed ?? 'This trip is completed. The conversation is read-only.'}
             </p>
           ) : (
             <form
-              className="border-t border-ink-100 bg-white px-3 py-3 sm:px-5"
+              className="border-t border-ink-900/8 bg-white px-3 py-3 sm:px-5"
               onSubmit={(e) => {
                 e.preventDefault();
                 send();
@@ -669,7 +669,7 @@ function Thread({ matchId, conversation }: { matchId: string; conversation: Conv
                   type="submit"
                   disabled={!draft.trim() || tooLong}
                   aria-label="Send message"
-                  className="size-11 shrink-0 px-0"
+                  className="size-11 shrink-0 px-0 disabled:bg-ink-200 disabled:text-ink-500 disabled:opacity-100 disabled:shadow-none"
                 >
                   <Send className="size-4" aria-hidden />
                 </Button>
@@ -739,13 +739,11 @@ export default function ChatPage() {
 
   return (
     <div className={cn(!matchId && 'pb-0')}>
-      <h1 className={cn('mb-5 font-display text-3xl font-semibold', matchId && 'sr-only lg:not-sr-only lg:mb-5')}>
-        Chat
-      </h1>
-      <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-white shadow-card lg:h-[calc(100dvh-13rem)] lg:min-h-[28rem] lg:grid-cols-[20rem_1fr]">
+      <h1 className={cn('mb-5 font-display text-3xl font-bold', matchId && 'sr-only lg:not-sr-only lg:mb-5')}>Chat</h1>
+      <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-ink-900/8 bg-white shadow-card lg:h-[calc(100dvh-13rem)] lg:min-h-[28rem] lg:grid-cols-[20rem_1fr]">
         <aside
           aria-label="Conversations"
-          className={cn('min-h-0 overflow-y-auto border-ink-100 lg:border-r', matchId ? 'hidden lg:block' : 'block')}
+          className={cn('min-h-0 overflow-y-auto border-ink-900/8 lg:border-r', matchId ? 'hidden lg:block' : 'block')}
         >
           {list}
         </aside>

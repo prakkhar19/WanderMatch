@@ -33,16 +33,16 @@ import { cn, timeAgo } from '@/lib/format';
 import { qk } from '@/lib/queryClient';
 
 const ICONS: Record<NotificationType, { icon: LucideIcon; tone: string }> = {
-  MATCH_PROPOSAL: { icon: Sparkles, tone: 'bg-brand-50 text-brand-700' },
-  MATCH_ACCEPTED: { icon: Heart, tone: 'bg-brand-50 text-brand-700' },
+  MATCH_PROPOSAL: { icon: Sparkles, tone: 'bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white' },
+  MATCH_ACCEPTED: { icon: Heart, tone: 'bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white' },
   MATCH_MUTUAL: { icon: Heart, tone: 'bg-coral-50 text-coral-700' },
   MATCH_REJECTED: { icon: HeartCrack, tone: 'bg-ink-100 text-ink-600' },
   MATCH_EXPIRED: { icon: Hourglass, tone: 'bg-ink-100 text-ink-600' },
   MATCH_ENDED: { icon: HeartCrack, tone: 'bg-ink-100 text-ink-600' },
   NEW_MESSAGE: { icon: MessageCircle, tone: 'bg-sky-50 text-sky-700' },
   TRIP_INVITATION: { icon: UserPlus, tone: 'bg-coral-50 text-coral-700' },
-  TRIP_UPDATE: { icon: Map, tone: 'bg-brand-50 text-brand-700' },
-  ITINERARY_UPDATE: { icon: CalendarClock, tone: 'bg-brand-50 text-brand-700' },
+  TRIP_UPDATE: { icon: Map, tone: 'bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white' },
+  ITINERARY_UPDATE: { icon: CalendarClock, tone: 'bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white' },
   EXPENSE_UPDATE: { icon: Receipt, tone: 'bg-amber-50 text-amber-800' },
   SAFETY_ALERT: { icon: ShieldAlert, tone: 'bg-red-50 text-red-700' },
   ACCOUNT_ALERT: { icon: ShieldAlert, tone: 'bg-red-50 text-red-700' },
@@ -142,7 +142,7 @@ export default function NotificationsPage() {
                     onClick={() => open(n)}
                     className={cn(
                       'flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition hover:shadow-card',
-                      n.read ? 'border-ink-100 bg-white' : 'border-brand-200 bg-brand-50/50',
+                      n.read ? 'border-ink-900/8 bg-white' : 'border-brand-200 bg-brand-50/50',
                     )}
                     aria-label={`${n.read ? '' : 'Unread: '}${n.title}`}
                   >

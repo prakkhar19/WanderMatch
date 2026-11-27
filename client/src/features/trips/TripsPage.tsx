@@ -180,7 +180,8 @@ export default function TripsPage() {
         )
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="sr-only">Your trips</h2>
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {query.data!.items.map((trip) => (
               <TripCard key={trip.id} trip={trip} />
             ))}

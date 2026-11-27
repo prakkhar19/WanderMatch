@@ -151,7 +151,7 @@ export default function PublicProfilePage() {
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <Avatar user={profile} size="xl" />
             <div className="min-w-0">
-              <h2 className="truncate font-display text-3xl font-semibold">
+              <h2 className="truncate font-display text-3xl font-bold">
                 {profile.name}
                 {profile.age !== undefined && (
                   <span className="ml-2 font-sans text-xl font-normal text-ink-500">{profile.age}</span>

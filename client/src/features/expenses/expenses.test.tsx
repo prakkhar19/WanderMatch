@@ -83,7 +83,7 @@ describe('previewShares', () => {
 describe('ExpenseForm', () => {
   it('previews an equal split live and submits minor units', async () => {
     const { onSubmit, user } = renderForm();
-    expect(screen.getByTestId('split-error')).toHaveTextContent(/Enter an amount/);
+    expect(screen.getByTestId('split-hint')).toHaveTextContent(/Enter an amount/);
     expect(screen.getByRole('button', { name: 'Add expense' })).toBeDisabled();
 
     await user.type(screen.getByLabelText('Description'), 'Homestay');

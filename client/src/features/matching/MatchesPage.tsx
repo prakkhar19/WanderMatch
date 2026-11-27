@@ -70,6 +70,7 @@ export default function MatchesPage() {
             />
           ) : (
             <>
+              <h2 className="sr-only">{scope === 'active' ? 'Active matches' : 'Past matches'}</h2>
               <ul className="space-y-4">
                 {query.data!.items.map((m) => (
                   <li key={m.id}>

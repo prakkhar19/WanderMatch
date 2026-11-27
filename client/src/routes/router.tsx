@@ -122,7 +122,6 @@ export const routes: RouteObject[] = [
                       },
                     ],
                   },
-                  { path: '*', element: <NotFoundPage /> },
                 ],
               },
             ],
@@ -130,6 +129,8 @@ export const routes: RouteObject[] = [
         ],
       },
       { path: '/home', element: <Navigate to="/" replace /> },
+      // Unknown URLs get a real 404 for everyone — guests are not bounced to the login page.
+      { element: <PublicLayout />, children: [{ path: '*', element: <NotFoundPage /> }] },
     ],
   },
 ];

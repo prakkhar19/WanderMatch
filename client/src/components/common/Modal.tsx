@@ -28,11 +28,24 @@ export function Modal({
   const titleId = useId();
   const descId = useId();
 
+  // Remember what opened the dialog so keyboard focus can go back there afterwards.
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
+    if (!open) return;
     const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    const active = document.activeElement;
+    // Never record something inside the dialog itself as the opener (effects can run twice in development).
+    if (active instanceof HTMLElement && !dialog?.contains(active)) opener.current = active;
+    if (dialog && !dialog.open) dialog.showModal();
+    // Start on the first field (or first action) rather than on the close button.
+    const first = dialog?.querySelector<HTMLElement>(
+      '[data-autofocus], [data-dialog-body] input:not([type=hidden]), [data-dialog-body] select, [data-dialog-body] textarea, [data-dialog-footer] button:last-of-type',
+    );
+    first?.focus({ preventScroll: true });
+    return () => {
+      const target = opener.current;
+      if (target && document.contains(target)) target.focus({ preventScroll: true });
+    };
   }, [open]);
 
   if (!open) return null;
@@ -50,7 +63,7 @@ export function Modal({
         if (e.target === ref.current) onClose();
       }}
       className={cn(
-        'm-auto w-[calc(100%-2rem)] animate-rise rounded-3xl border border-ink-100 bg-white p-0 text-ink-800 shadow-lift backdrop:animate-fade-in',
+        'm-auto w-[calc(100%-2rem)] animate-pop rounded-[2rem] border-0 bg-white p-0 text-ink-800 shadow-lift backdrop:animate-fade-in',
         size === 'sm' && 'max-w-md',
         size === 'md' && 'max-w-lg',
         size === 'lg' && 'max-w-2xl',
@@ -59,7 +72,7 @@ export function Modal({
       <div className="flex max-h-[85vh] flex-col">
         <div className="flex items-start justify-between gap-4 px-6 pt-6">
           <div>
-            <h2 id={titleId} className="text-xl font-semibold">
+            <h2 id={titleId} className="font-display text-2xl font-bold">
               {title}
             </h2>
             {description && (
@@ -72,7 +85,11 @@ export function Modal({
             <X className="size-5" aria-hidden />
           </IconButton>
         </div>
-        {children && <div className="overflow-y-auto px-6 py-5">{children}</div>}
+        {children && (
+          <div data-dialog-body className="overflow-y-auto px-6 py-5">
+            {children}
+          </div>
+        )}
         {footer && (
           <div className="flex flex-col-reverse gap-2.5 border-t border-ink-100 px-6 py-4 sm:flex-row sm:justify-end">
             {footer}

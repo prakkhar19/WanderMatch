@@ -45,16 +45,16 @@ export default function VerifyEmailPage() {
       {state.status === 'verifying' && (
         <>
           <Spinner className="size-10" label="Verifying your email" />
-          <h1 className="mt-6 font-display text-3xl font-semibold">Verifying your email…</h1>
+          <h1 className="mt-6 font-display text-3xl font-bold">Verifying your email…</h1>
         </>
       )}
 
       {(state.status === 'success' || alreadyVerified) && (
         <div role="status" className="flex flex-col items-center">
-          <span className="inline-flex size-20 items-center justify-center rounded-3xl bg-brand-50 text-brand-700">
+          <span className="inline-flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
             <CheckCircle2 className="size-10" aria-hidden />
           </span>
-          <h1 className="mt-6 font-display text-4xl font-semibold">
+          <h1 className="mt-6 font-display text-4xl font-bold">
             {alreadyVerified ? 'Your email is already verified' : 'Email verified'}
           </h1>
           <p className="mt-3 max-w-md text-ink-600">
@@ -82,7 +82,7 @@ export default function VerifyEmailPage() {
           <span className="inline-flex size-20 items-center justify-center rounded-3xl bg-coral-50 text-coral-700">
             <MailX className="size-10" aria-hidden />
           </span>
-          <h1 className="mt-6 font-display text-4xl font-semibold">We could not verify that link</h1>
+          <h1 className="mt-6 font-display text-4xl font-bold">We could not verify that link</h1>
           <p className="mt-3 text-ink-600">{state.message}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {user ? (

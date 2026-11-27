@@ -162,7 +162,7 @@ function ActivityForm({
           onChange={(e) => set('title', e.target.value)}
           error={errors.title}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="stagger grid gap-4 sm:grid-cols-2">
           <SelectField
             label="Day"
             value={draft.day}
@@ -247,7 +247,7 @@ function ActivityRow({
   const a = activity;
   const time = a.startTime ? `${a.startTime}${a.endTime ? ` – ${a.endTime}` : ''}` : null;
   return (
-    <li className="flex gap-3 rounded-2xl border border-ink-100 bg-white p-4">
+    <li className="flex gap-3 rounded-2xl border border-ink-900/8 bg-white p-4">
       {!readOnly && (
         <div className="flex shrink-0 flex-col">
           <IconButton
@@ -423,7 +423,7 @@ export default function ItineraryPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="stagger grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {total === 0 && !readOnly && (
             <EmptyState

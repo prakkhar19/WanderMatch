@@ -52,13 +52,13 @@ export default function ProfilePage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           <Card className="p-6 sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
               <Avatar user={me} size="xl" />
               <div className="min-w-0">
-                <h2 className="truncate font-display text-3xl font-semibold">{me.name}</h2>
+                <h2 className="truncate font-display text-3xl font-bold">{me.name}</h2>
                 <p className="mt-0.5 truncate text-sm text-ink-600">{me.email}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {me.emailVerified ? (
@@ -137,7 +137,7 @@ export default function ProfilePage() {
           <Card className="p-6">
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-semibold">Profile completion</h2>
-              <span className="font-display text-2xl font-semibold text-brand-700">{me.profileCompletion}%</span>
+              <span className="font-display text-2xl font-bold text-brand-700">{me.profileCompletion}%</span>
             </div>
             <div
               className="mt-3 h-2.5 overflow-hidden rounded-full bg-ink-100"

@@ -20,10 +20,10 @@ export const label = (key: string) =>
 /** Scrollable table inside a card, with a caption for screen readers. */
 export function TableCard({ caption, head, children }: { caption: string; head: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-[var(--radius-card)] border border-ink-100 bg-white shadow-card">
+    <div className="overflow-x-auto rounded-[var(--radius-card)] border border-ink-900/8 bg-white shadow-card">
       <table className="w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="border-b border-ink-100 bg-ink-50 text-xs font-semibold tracking-wide text-ink-600 uppercase">
+        <thead className="border-b border-ink-900/8 bg-ink-50 text-xs font-semibold tracking-wide text-ink-600 uppercase">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 whitespace-nowrap">
@@ -116,7 +116,7 @@ export function BarList({
 }) {
   const max = Math.max(1, ...items.map((i) => i.count));
   return (
-    <section className="rounded-[var(--radius-card)] border border-ink-100 bg-white p-5 shadow-card">
+    <section className="rounded-[var(--radius-card)] border border-ink-900/8 bg-white p-5 shadow-card">
       <h2 className="mb-4 text-base font-semibold">{title}</h2>
       {items.length === 0 ? (
         <p className="text-sm text-ink-500">{emptyText}</p>

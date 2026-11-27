@@ -1,64 +1,79 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. Everything visual in the app is built from these — colours,
- * type, radii, shadows and motion — so the look stays consistent and can be
- * re-themed in one place.
+ * Design tokens. Neutral, luminous surfaces; near-black type; one vivid
+ * "sunrise" gradient reserved for moments that matter. Motion is part of the
+ * system: every easing, reveal and hover below is shared by the whole app.
  */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, -apple-system, 'SF Pro Display', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Deep navy — text, dark surfaces */
-  --color-ink-950: #0b1524;
-  --color-ink-900: #101d30;
-  --color-ink-800: #1a2b44;
-  --color-ink-700: #2a3f5f;
-  --color-ink-600: #45597a;
-  --color-ink-500: #5f7190;
-  --color-ink-400: #8a99b3;
-  --color-ink-300: #b6c1d4;
-  --color-ink-200: #d9dfe9;
-  --color-ink-100: #edf0f5;
-  --color-ink-50: #f6f8fb;
+  /* Ink — true neutral greys */
+  --color-ink-950: #000000;
+  --color-ink-900: #1d1d1f;
+  --color-ink-800: #2c2c2e;
+  --color-ink-700: #424245;
+  --color-ink-600: #515155;
+  --color-ink-500: #5f5f64;
+  --color-ink-400: #6e6e73;
+  --color-ink-300: #b0b0b6;
+  --color-ink-200: #d2d2d7;
+  --color-ink-100: #e8e8ed;
+  --color-ink-50: #f5f5f7;
 
-  /* Warm off-white — page backgrounds */
-  --color-sand-50: #fbf9f5;
-  --color-sand-100: #f5f1ea;
-  --color-sand-200: #ebe5d9;
-  --color-sand-300: #ddd4c3;
+  /* Surfaces */
+  --color-sand-50: #fbfbfd;
+  --color-sand-100: #f5f5f7;
+  --color-sand-200: #e8e8ed;
+  --color-sand-300: #d2d2d7;
 
-  /* Ocean teal — primary */
-  --color-brand-50: #effcf9;
-  --color-brand-100: #cdf6ee;
-  --color-brand-200: #9aebdd;
-  --color-brand-300: #5fd8c8;
-  --color-brand-400: #2ebdad;
-  --color-brand-500: #129e90;
-  --color-brand-600: #0b7f75;
-  --color-brand-700: #0d655f;
-  --color-brand-800: #10514d;
-  --color-brand-900: #114340;
+  /* Blue — interactive colour */
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #b6d8ff;
+  --color-brand-300: #7fbaff;
+  --color-brand-400: #3f97ff;
+  --color-brand-500: #0a84ff;
+  --color-brand-600: #0071e3;
+  --color-brand-700: #005bb8;
+  --color-brand-800: #004a94;
+  --color-brand-900: #003a75;
 
-  /* Sunset coral — restrained secondary accent */
-  --color-coral-50: #fff4f1;
-  --color-coral-100: #ffe5de;
-  --color-coral-200: #ffcdc1;
-  --color-coral-300: #ffab97;
-  --color-coral-400: #fb866b;
-  --color-coral-500: #f4694c;
-  --color-coral-600: #de4f31;
-  --color-coral-700: #b83d23;
+  /* Sunrise — warm accent */
+  --color-coral-50: #fff3ef;
+  --color-coral-100: #ffe1d8;
+  --color-coral-200: #ffc3b3;
+  --color-coral-300: #ff9c84;
+  --color-coral-400: #ff7a59;
+  --color-coral-500: #ff5a36;
+  --color-coral-600: #e8431f;
+  --color-coral-700: #bd3315;
 
-  --shadow-card: 0 1px 2px rgb(16 29 48 / 0.04), 0 4px 16px rgb(16 29 48 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(16 29 48 / 0.05), 0 16px 40px rgb(16 29 48 / 0.12);
-  --shadow-focus: 0 0 0 3px rgb(18 158 144 / 0.35);
+  --color-sun-100: #fff1cc;
+  --color-sun-300: #ffd866;
+  --color-sun-400: #ffc233;
+  --color-sun-500: #f5a800;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1.75rem;
 
-  --animate-fade-in: fade-in 0.25s ease-out both;
-  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.1);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.05), 0 30px 60px -20px rgb(0 0 0 / 0.28);
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 40px -12px rgb(0 0 0 / 0.22);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-rise: rise 0.7s var(--ease-out-expo) both;
+  /* Menus and popovers must feel instant: short, with a slight scale from their origin. */
+  --animate-pop: pop 0.2s var(--ease-out-expo) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-aurora: aurora 14s ease-in-out infinite alternate;
+  --animate-bob: bob 1.8s ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -71,11 +86,21 @@
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   }
   @keyframes shimmer {
@@ -84,6 +109,50 @@
     }
     to {
       background-position: -200% 0;
+    }
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.16) translate3d(-1.5%, -2%, 0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+    50% {
+      transform: translateY(-12px) rotate(var(--tilt, 0deg));
+    }
+  }
+  @keyframes aurora {
+    0% {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(6%, 5%, 0) scale(1.15);
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 0.4;
     }
   }
 }
@@ -95,27 +164,31 @@
   }
   body {
     @apply bg-sand-50 font-sans text-ink-800 antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    letter-spacing: -0.011em;
   }
   h1,
   h2,
   h3 {
-    @apply text-ink-950;
+    @apply text-ink-900;
     text-wrap: balance;
   }
-  /* One consistent, clearly visible focus ring for keyboard users. */
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
-    outline-offset: 2px;
-    border-radius: 6px;
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  /* In-page anchors and focus targets must land below the floating navigation bar. */
+  [id] {
+    scroll-margin-top: 6.5rem;
   }
   ::selection {
     background: var(--color-brand-200);
     color: var(--color-ink-950);
   }
   dialog::backdrop {
-    background: rgb(11 21 36 / 0.55);
-    backdrop-filter: blur(3px);
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(14px) saturate(140%);
   }
   button:not(:disabled),
   [role='button'],
@@ -129,7 +202,85 @@
 @layer components {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
+  }
+  /* Small eyebrow above headings. */
+  .label-mono {
+    font-size: 0.8125rem;
+    line-height: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--color-ink-500);
+  }
+  /* Ticket fields keep a monospace voice. */
+  .ticket-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-400);
+  }
+  .font-data {
+    font-feature-settings: 'tnum', 'zero';
+  }
+  /* The signature gradient: used for one word, one bar, one glow at a time. */
+  .text-gradient {
+    background-image: linear-gradient(100deg, #ff7a3d 0%, #ff3d77 45%, #7a5cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-sunrise {
+    background-image: linear-gradient(100deg, #ff7a3d 0%, #ff3d77 45%, #7a5cff 100%);
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgb(0 0 0 / 0.06);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-dark {
+    background: rgb(22 22 24 / 0.6);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .airmail {
+    display: none;
+  }
+  .topo {
+    background-image: none;
+  }
+  .perf {
+    position: relative;
+    border-top: 1.5px dashed var(--color-ink-200);
+  }
+  .perf::before,
+  .perf::after {
+    content: '';
+    position: absolute;
+    top: -11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--perf-bg, var(--color-sand-50));
+  }
+  .perf::before {
+    left: -11px;
+  }
+  .perf::after {
+    right: -11px;
+  }
+  .stamp {
+    font-weight: 600;
+    font-size: 0.75rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.7rem;
+    display: inline-block;
+    background: color-mix(in srgb, currentColor 12%, transparent);
   }
   .skeleton {
     background: linear-gradient(90deg, var(--color-sand-200) 25%, var(--color-sand-100) 37%, var(--color-sand-200) 63%);
@@ -137,10 +288,79 @@
     animation: var(--animate-shimmer);
   }
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  /* Scroll reveal: elements start slightly low and soft, then settle. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.985);
+    filter: blur(6px);
+    transition:
+      opacity 1s var(--ease-out-expo),
+      transform 1.1s var(--ease-out-expo),
+      filter 0.9s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  /* Children of a .stagger container enter one after another. */
+  .stagger > * {
+    animation: var(--animate-rise);
+  }
+  .stagger > *:nth-child(1) {
+    animation-delay: 40ms;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 110ms;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 250ms;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 320ms;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 390ms;
+  }
+  .stagger > *:nth-child(n + 7) {
+    animation-delay: 460ms;
+  }
+
+  /* Cards respond to the pointer: lift, and their photo drifts closer. */
+  .hover-lift {
+    transition:
+      transform 0.6s var(--ease-out-expo),
+      box-shadow 0.6s var(--ease-out-expo);
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: var(--shadow-lift);
+  }
+  .zoom-img img {
+    transition: transform 1.4s var(--ease-out-expo);
+  }
+  .group:hover .zoom-img img,
+  .zoom-img:hover img {
+    transform: scale(1.08);
+  }
+
   .prose-legal h2 {
-    @apply mt-10 mb-3 font-display text-2xl font-semibold;
+    @apply mt-10 mb-3 font-display text-2xl font-bold;
   }
   .prose-legal h3 {
     @apply mt-6 mb-2 text-lg font-semibold;
@@ -156,11 +376,11 @@
     @apply mb-4 list-disc space-y-1.5 pl-6;
   }
   .prose-legal a {
-    @apply font-medium text-brand-700 underline underline-offset-2;
+    @apply font-medium text-brand-600 underline underline-offset-2;
   }
 }
 
-/* Respect the user's motion preference everywhere. */
+/* Respect the user's motion preference everywhere: content is simply there. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -169,5 +389,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }

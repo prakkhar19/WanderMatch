@@ -134,7 +134,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-dvh bg-sand-50">
-      <header className="border-b border-ink-100 bg-sand-50/90">
+      <header className="border-b border-ink-900/8 bg-sand-50/90">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
           <Logo to="/onboarding" />
           <Button
@@ -153,7 +153,7 @@ export default function OnboardingPage() {
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <p className="text-sm font-bold tracking-widest text-brand-700 uppercase">Welcome, {me.name.split(' ')[0]}</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold">Let’s set up your traveller profile</h1>
+        <h1 className="mt-2 font-display text-4xl font-bold">Let’s set up your traveller profile</h1>
 
         <nav aria-label="Onboarding progress" className="mt-8">
           <ol className="grid grid-cols-4 gap-2">
@@ -202,7 +202,7 @@ export default function OnboardingPage() {
 
         <Card className="mt-7 animate-rise p-6 sm:p-9" key={step.id}>
           <div className="flex items-start gap-4">
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
               <step.icon className="size-6" aria-hidden />
             </span>
             <div>
@@ -221,7 +221,7 @@ export default function OnboardingPage() {
             }}
           >
             {index === 0 && (
-              <div className="mb-7 border-b border-ink-100 pb-7">
+              <div className="mb-7 border-b border-ink-900/8 pb-7">
                 <AvatarUploader />
               </div>
             )}
@@ -231,7 +231,7 @@ export default function OnboardingPage() {
               <FormError message={save.isError ? errorMessage(save.error) : null} />
             </div>
 
-            <div className="mt-8 flex flex-col-reverse gap-3 border-t border-ink-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 flex flex-col-reverse gap-3 border-t border-ink-900/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <Button
                 variant="ghost"
                 disabled={index === 0 || save.isPending}

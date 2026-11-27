@@ -10,9 +10,9 @@ import {
 import { cn } from '@/lib/format';
 
 const control =
-  'block w-full rounded-xl border bg-white px-3.5 text-[15px] text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500';
+  'block w-full rounded-2xl border bg-white px-4 text-[15px] text-ink-900 transition-all duration-300 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500';
 const controlState = (invalid?: boolean) =>
-  invalid ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15' : 'border-ink-200 hover:border-ink-300';
+  invalid ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15' : 'border-ink-900/12 hover:border-ink-900/30';
 
 interface FieldShell {
   label: string;
@@ -36,7 +36,7 @@ function Shell({
 }: FieldShell & { id: string; children: ReactNode }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className={cn('mb-1.5 block text-sm font-semibold text-ink-800', hideLabel && 'sr-only')}>
+      <label htmlFor={id} className={cn('mb-1.5 block text-[13px] font-semibold text-ink-900', hideLabel && 'sr-only')}>
         {label}
         {optional && <span className="ml-1 font-normal text-ink-500">(optional)</span>}
       </label>
@@ -88,7 +88,7 @@ export const TextField = forwardRef<
           aria-describedby={describe(fieldId, error, hint)}
           className={cn(
             control,
-            'h-11',
+            'h-12',
             controlState(Boolean(error)),
             Boolean(leading) && 'pl-14',
             Boolean(trailing) && 'pr-11',
@@ -158,7 +158,7 @@ export const SelectField = forwardRef<
           id={fieldId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describe(fieldId, error, hint)}
-          className={cn(control, 'h-11 appearance-none pr-10', controlState(Boolean(error)))}
+          className={cn(control, 'h-12 appearance-none pr-10', controlState(Boolean(error)))}
           {...rest}
         >
           {placeholder !== undefined && <option value="">{placeholder}</option>}
@@ -306,7 +306,7 @@ export function ChipGroup<T extends string>({
               disabled={blocked}
               onClick={() => toggle(o.value)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-45',
+                'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-45',
                 active
                   ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
                   : 'border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-brand-800',

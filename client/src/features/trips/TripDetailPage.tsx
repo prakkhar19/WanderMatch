@@ -61,12 +61,12 @@ import { STATUS_TONE, TYPE_TONE } from './tripMeta';
 function Fact({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
         <Icon className="size-5" aria-hidden />
       </span>
       <div className="min-w-0">
-        <dt className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{label}</dt>
-        <dd className="text-sm font-semibold text-ink-950">{children}</dd>
+        <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{label}</p>
+        <p className="text-sm font-semibold text-ink-950">{children}</p>
       </div>
     </div>
   );
@@ -119,7 +119,7 @@ function InviteForm({ trip }: { trip: TripDTO }) {
     <form
       onSubmit={submit}
       noValidate
-      className="mt-5 flex flex-col gap-3 border-t border-ink-100 pt-5 sm:flex-row sm:items-start"
+      className="mt-5 flex flex-col gap-3 border-t border-ink-900/8 pt-5 sm:flex-row sm:items-start"
     >
       <TextField
         label="Invite a friend by email"
@@ -466,7 +466,7 @@ export default function TripDetailPage() {
         )}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="stagger grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card className="overflow-hidden">
             <SafeImage
@@ -477,7 +477,7 @@ export default function TripDetailPage() {
               className="h-48 w-full sm:h-64"
             />
             <div className="p-5 sm:p-6">
-              <dl className="grid gap-5 sm:grid-cols-2">
+              <div className="stagger grid gap-5 sm:grid-cols-2">
                 <Fact icon={MapPin} label="Destination">
                   {trip.destinationId ? (
                     <Link
@@ -509,9 +509,9 @@ export default function TripDetailPage() {
                     {ACCOMMODATION_LABELS[trip.accommodation]}
                   </Fact>
                 )}
-              </dl>
+              </div>
               {trip.description && (
-                <div className="mt-6 border-t border-ink-100 pt-5">
+                <div className="mt-6 border-t border-ink-900/8 pt-5">
                   <h2 className="mb-2 text-lg font-semibold">About this trip</h2>
                   <p className="leading-7 whitespace-pre-line text-ink-700">{trip.description}</p>
                 </div>
@@ -529,10 +529,10 @@ export default function TripDetailPage() {
           </Card>
 
           {isMember && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="stagger grid gap-4 sm:grid-cols-2">
               <Link to={`/trips/${trip.id}/itinerary`} className="group rounded-[var(--radius-card)]">
                 <Card interactive className="flex h-full items-center gap-4 p-5">
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
                     <ListChecks className="size-6" aria-hidden />
                   </span>
                   <span>

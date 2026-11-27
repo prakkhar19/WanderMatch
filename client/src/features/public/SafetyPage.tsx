@@ -63,7 +63,7 @@ export default function SafetyPage() {
     <div className="container-page py-14 lg:py-20">
       <header className="max-w-3xl">
         <p className="text-sm font-bold tracking-widest text-brand-700 uppercase">Safety centre</p>
-        <h1 className="mt-3 font-display text-5xl leading-tight font-semibold">Travel together, safely</h1>
+        <h1 className="mt-3 font-display text-5xl leading-tight font-bold">Travel together, safely</h1>
         <p className="mt-5 text-lg leading-8 text-ink-600">
           WanderMatch introduces people who do not know each other. That can lead to great trips — and it deserves real
           care. Please read this page before meeting or travelling with anyone you met here.
@@ -79,16 +79,16 @@ export default function SafetyPage() {
       </div>
 
       <section className="mt-16" aria-labelledby="guidance-heading">
-        <h2 id="guidance-heading" className="font-display text-3xl font-semibold">
+        <h2 id="guidance-heading" className="font-display text-3xl font-bold">
           Six habits that keep you safer
         </h2>
         <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {GUIDANCE.map((item) => (
             <li
               key={item.title}
-              className="rounded-[var(--radius-card)] border border-ink-100 bg-white p-6 shadow-card"
+              className="rounded-[var(--radius-card)] border border-ink-900/8 bg-white p-6 shadow-card"
             >
-              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
                 <item.icon className="size-6" aria-hidden />
               </span>
               <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
@@ -100,7 +100,7 @@ export default function SafetyPage() {
 
       <section className="mt-20 grid gap-10 lg:grid-cols-2" aria-labelledby="built-in-heading">
         <div>
-          <h2 id="built-in-heading" className="font-display text-3xl font-semibold">
+          <h2 id="built-in-heading" className="font-display text-3xl font-bold">
             What is built into the product
           </h2>
           <ul className="mt-7 space-y-5">
@@ -159,7 +159,7 @@ export default function SafetyPage() {
         </div>
 
         <div id="guidelines" className="scroll-mt-24 rounded-[var(--radius-card)] bg-ink-950 p-7 text-white sm:p-9">
-          <h2 className="font-display text-3xl font-semibold text-white">Community guidelines</h2>
+          <h2 className="font-display text-3xl font-bold text-white">Community guidelines</h2>
           <p className="mt-3 text-sm leading-6 text-ink-200">
             Everyone using WanderMatch agrees to these. Breaking them can lead to content being hidden, or your account
             being suspended or permanently disabled.
@@ -178,7 +178,7 @@ export default function SafetyPage() {
       </section>
 
       <section
-        className="mt-16 flex flex-col items-start gap-5 rounded-[var(--radius-card)] border border-ink-100 bg-white p-7 shadow-card sm:flex-row sm:items-center sm:justify-between"
+        className="mt-16 flex flex-col items-start gap-5 rounded-[var(--radius-card)] border border-ink-900/8 bg-white p-7 shadow-card sm:flex-row sm:items-center sm:justify-between"
         aria-labelledby="help-heading"
       >
         <div>

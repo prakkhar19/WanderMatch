@@ -65,9 +65,9 @@ function Candidates({ requestId }: { requestId: string }) {
         A preview of other compatible travellers, best fit first. You cannot message them from here: we propose the
         single best available match automatically, and both of you must accept before chat opens.
       </p>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="stagger grid gap-4 md:grid-cols-2">
         {query.data.map((c) => (
-          <li key={c.requestId} className="rounded-2xl border border-ink-100 bg-sand-50 p-4">
+          <li key={c.requestId} className="rounded-2xl border border-ink-900/8 bg-sand-50 p-4">
             <div className="flex items-center gap-3">
               <Avatar user={c.traveller} />
               <div className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ function RequestCard({ request, onCancel }: { request: MatchRequestDTO; onCancel
         </div>
       </div>
       {active && (
-        <div className="mt-5 border-t border-ink-100 pt-4">
+        <div className="mt-5 border-t border-ink-900/8 pt-4">
           <button
             type="button"
             aria-expanded={open}
@@ -195,8 +195,8 @@ export default function UnknownDuoPage() {
 
       <ol className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step, i) => (
-          <li key={step.title} className="rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
-            <span className="mb-3 inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+          <li key={step.title} className="rounded-2xl border border-ink-900/8 bg-white p-4 shadow-card">
+            <span className="mb-3 inline-flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-white">
               <step.icon className="size-5" aria-hidden />
             </span>
             <p className="text-sm font-semibold text-ink-950">

@@ -29,7 +29,7 @@ export function AdminLayout() {
             className={({ isActive }) =>
               cn(
                 '-mb-px border-b-2 px-4 py-3 text-sm font-semibold whitespace-nowrap transition',
-                isActive ? 'border-brand-600 text-brand-800' : 'border-transparent text-ink-600 hover:text-ink-900',
+                isActive ? 'border-ink-950 text-ink-950' : 'border-transparent text-ink-500 hover:text-ink-900',
               )
             }
           >

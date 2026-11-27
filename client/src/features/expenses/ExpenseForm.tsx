@@ -34,7 +34,7 @@ export interface ExpensePayload {
   notes: string;
 }
 
-type Preview = { ok: true; shares: Share[] } | { ok: false; message: string };
+type Preview = { ok: true; shares: Share[] } | { ok: false; message: string; pending?: boolean };
 
 /**
  * The preview uses the very same `computeShares` the server runs, so what
@@ -50,7 +50,7 @@ export function previewShares(input: {
   currency: CurrencyCode;
 }): Preview {
   if (input.amountMinor == null || input.amountMinor <= 0)
-    return { ok: false, message: 'Enter an amount greater than zero to see the split.' };
+    return { ok: false, pending: true, message: 'Enter an amount to see how it will be split.' };
   if (input.participants.length === 0) return { ok: false, message: 'Choose at least one person to split with.' };
   try {
     if (input.method === 'CUSTOM') {
@@ -209,7 +209,7 @@ export function ExpenseForm({
         onChange={(e) => setDescription(e.target.value)}
         error={touched ? errors.description : undefined}
       />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="stagger grid gap-4 sm:grid-cols-3">
         <TextField
           label="Amount"
           inputMode="decimal"
@@ -248,7 +248,7 @@ export function ExpenseForm({
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-ink-800">Split method</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="stagger grid gap-2 sm:grid-cols-3">
           {SPLIT_METHODS.map((m) => (
             <label
               key={m}
@@ -256,7 +256,7 @@ export function ExpenseForm({
                 'flex cursor-pointer items-center gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-sm font-semibold transition',
                 method === m
                   ? 'border-brand-600 bg-brand-50 text-brand-900'
-                  : 'border-ink-100 text-ink-700 hover:border-ink-300',
+                  : 'border-ink-900/8 text-ink-700 hover:border-ink-300',
               )}
             >
               <input
@@ -275,7 +275,7 @@ export function ExpenseForm({
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-ink-800">Split between</legend>
-        <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-100">
+        <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-900/8">
           {members.map((m) => {
             const included = participants.includes(m.id);
             const share = preview.ok ? preview.shares.find((s) => s.user === m.id) : undefined;
@@ -333,6 +333,10 @@ export function ExpenseForm({
               {nameOf(payer)} paid {money(amountMinor, currency)} · split{' '}
               {participants.length === 1 ? 'with 1 person' : `between ${participants.length} people`}. Any leftover
               minor unit is assigned the same way every time.
+            </p>
+          ) : preview.pending ? (
+            <p className="text-ink-500" data-testid="split-hint">
+              {preview.message}
             </p>
           ) : (
             <p role="alert" className="font-medium text-red-700" data-testid="split-error">

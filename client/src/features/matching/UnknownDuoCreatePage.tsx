@@ -157,11 +157,15 @@ export default function UnknownDuoCreatePage() {
         title="New Unknown Duo request"
         subtitle="Describe the trip you would like company for. We create a private trip for it and start looking for your most compatible partner."
       />
-      <form noValidate onSubmit={handleSubmit((v) => create.mutate(v))} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+      <form
+        noValidate
+        onSubmit={handleSubmit((v) => create.mutate(v))}
+        className="stagger grid gap-6 lg:grid-cols-[1fr_20rem]"
+      >
         <div className="space-y-6">
           <Card className="space-y-5 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Where and when</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="stagger grid gap-5 sm:grid-cols-2">
               <TextField
                 label="Destination"
                 placeholder="e.g. Manali"
@@ -206,7 +210,7 @@ export default function UnknownDuoCreatePage() {
 
           <Card className="space-y-5 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Budget</h2>
-            <div className="grid gap-5 sm:grid-cols-3">
+            <div className="stagger grid gap-5 sm:grid-cols-3">
               <SelectField
                 label="Currency"
                 options={CURRENCY_CODES.map((c) => ({ value: c, label: c }))}
@@ -249,7 +253,7 @@ export default function UnknownDuoCreatePage() {
                 />
               )}
             />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="stagger grid gap-5 sm:grid-cols-2">
               <SelectField
                 label="Travel style"
                 placeholder="Choose a style"

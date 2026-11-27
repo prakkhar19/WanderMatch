@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 
   const icons = { success: CheckCircle2, error: XCircle, info: Info };
-  const iconTone = { success: 'text-emerald-400', error: 'text-red-400', info: 'text-brand-300' };
+  const iconTone = { success: 'text-emerald-400', error: 'text-red-400', info: 'text-sun-400' };
   return (
     <ToastContext.Provider value={value}>
       {children}
@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed inset-x-0 bottom-20 z-[100] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:items-end"
+        className="pointer-events-none fixed inset-x-0 bottom-28 z-[100] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:items-end"
       >
         {items.map((t) => {
           const Icon = icons[t.kind];
@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={t.id}
               role={t.kind === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-sm animate-rise items-start gap-3 rounded-2xl bg-ink-900 px-4 py-3.5 text-sm text-white shadow-lift"
+              className="pointer-events-auto flex w-full max-w-sm animate-rise items-start gap-3 glass-dark rounded-2xl px-4 py-3.5 text-sm text-white shadow-lift"
             >
               <Icon className={cn('mt-0.5 size-5 shrink-0', iconTone[t.kind])} aria-hidden />
               {t.link ? (

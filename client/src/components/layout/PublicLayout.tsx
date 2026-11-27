@@ -1,7 +1,7 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { ButtonLink, IconButton } from '@/components/common';
+import { ButtonLink, IconButton, useScrollY } from '@/components/common';
 import { useAuth } from '@/features/auth/AuthContext';
 import { cn } from '@/lib/format';
 import { Logo } from './Logo';
@@ -28,21 +28,42 @@ export function PublicHeader() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const y = useScrollY();
   useEffect(() => setOpen(false), [location.pathname]);
+  // The bar reads what is underneath it: dark glass over dark sections, light glass elsewhere.
+  const [overDark, setOverDark] = useState(false);
+  useEffect(() => {
+    const check = () => setOverDark(Boolean(document.elementFromPoint?.(6, 44)?.closest('[data-nav="dark"]')));
+    check();
+    // Pages load lazily, so look again once the new page has had a moment to render.
+    const timers = [60, 250, 700, 1500].map((ms) => window.setTimeout(check, ms));
+    return () => timers.forEach(window.clearTimeout);
+  }, [y, location.pathname]);
+  const overHero = overDark && !open;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-100/80 bg-sand-50/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:pt-4">
+      <div
+        className={cn(
+          'pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full pr-2 pl-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          overHero ? 'glass-dark' : 'glass',
+          y > 40 && 'max-w-4xl',
+        )}
+      >
+        <Logo light={overHero} />
+        <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-4 py-2 text-sm font-semibold transition',
-                  isActive ? 'bg-ink-900 text-white' : 'text-ink-700 hover:bg-ink-100',
+                  'rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors duration-300',
+                  overHero
+                    ? 'text-white/80 hover:text-white'
+                    : isActive
+                      ? 'bg-ink-900/8 text-ink-900'
+                      : 'text-ink-600 hover:text-ink-900',
                 )
               }
             >
@@ -50,17 +71,23 @@ export function PublicHeader() {
             </NavLink>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {user ? (
-            <ButtonLink to="/dashboard" size="sm">
+            <ButtonLink to="/dashboard" size="sm" variant={overHero ? 'white' : 'primary'}>
               Open dashboard
             </ButtonLink>
           ) : (
             <>
-              <ButtonLink to="/login" variant="ghost" size="sm">
+              <Link
+                to="/login"
+                className={cn(
+                  'rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors',
+                  overHero ? 'text-white/80 hover:text-white' : 'text-ink-600 hover:text-ink-900',
+                )}
+              >
                 Log in
-              </ButtonLink>
-              <ButtonLink to="/register" size="sm">
+              </Link>
+              <ButtonLink to="/register" size="sm" variant={overHero ? 'white' : 'primary'}>
                 Join free
               </ButtonLink>
             </>
@@ -70,6 +97,7 @@ export function PublicHeader() {
           label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="public-menu"
+          tone={overHero ? 'onDark' : 'default'}
           className="md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
@@ -80,7 +108,7 @@ export function PublicHeader() {
         <nav
           id="public-menu"
           aria-label="Mobile"
-          className="animate-fade-in border-t border-ink-100 bg-sand-50 px-4 pt-2 pb-5 md:hidden"
+          className="glass pointer-events-auto mx-auto mt-2 max-w-5xl origin-top animate-pop rounded-[1.75rem] p-3 md:hidden"
         >
           {NAV.map((item) => (
             <NavLink
@@ -88,15 +116,15 @@ export function PublicHeader() {
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-xl px-3 py-3 text-base font-semibold',
-                  isActive ? 'bg-ink-100 text-ink-950' : 'text-ink-700',
+                  'block rounded-2xl px-4 py-3 text-base font-semibold',
+                  isActive ? 'bg-ink-900/8 text-ink-900' : 'text-ink-700',
                 )
               }
             >
               {item.label}
             </NavLink>
           ))}
-          <div className="mt-3 grid gap-2">
+          <div className="mt-2 grid gap-2">
             {user ? (
               <ButtonLink to="/dashboard">Open dashboard</ButtonLink>
             ) : (
@@ -141,21 +169,21 @@ export function Footer() {
     },
   ] as const;
   return (
-    <footer className="mt-24 bg-ink-950 text-ink-300">
+    <footer className="mt-32 bg-ink-950 text-white/65">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-6">
             Plan solo. Explore together. Discover your next travel buddy.
           </p>
-          <p className="mt-4 max-w-xs text-xs leading-5 text-ink-400">
+          <p className="mt-4 max-w-xs text-xs leading-5 text-white/55">
             WanderMatch is a planning and discovery platform. It does not sell flights, hotels or insurance, and it
             cannot verify or guarantee any traveller’s identity or behaviour.
           </p>
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="text-sm font-semibold tracking-wide text-white uppercase">{col.title}</h2>
+            <h2 className="text-xs font-semibold text-white">{col.title}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {col.links.map(([label, to]) => (
                 <li key={to}>
@@ -169,7 +197,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <p className="container-page py-5 text-xs text-ink-400">
+        <p className="container-page py-5 text-xs text-white/55">
           © {new Date().getFullYear()} WanderMatch. Destination photos via Unsplash. Budget figures are estimates, not
           live prices.
         </p>
@@ -179,11 +207,13 @@ export function Footer() {
 }
 
 export function PublicLayout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
       <PublicHeader />
-      <main id="main" className="flex-1">
+      {/* The landing hero runs full-bleed underneath the floating bar; every other page clears it. */}
+      <main id="main" key={pathname} className={cn('flex-1', pathname !== '/' && 'animate-rise pt-24')}>
         <Outlet />
       </main>
       <Footer />

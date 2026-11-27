@@ -8,19 +8,17 @@ import {
   LogOut,
   MailWarning,
   Map,
-  Menu,
   MessageCircle,
   Settings,
   ShieldCheck,
   Sparkles,
   UserRound,
-  X,
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import type { ConversationDTO } from '@wandermatch/shared';
-import { Avatar, Button, IconButton, Notice, useToast } from '@/components/common';
+import { Avatar, Button, Notice, useToast } from '@/components/common';
 import { useAuth, useMe } from '@/features/auth/AuthContext';
 import { API_ORIGIN, api } from '@/lib/api';
 import { cn } from '@/lib/format';
@@ -51,32 +49,6 @@ function useBadges() {
     notifications: unread.data?.count ?? 0,
     messages: (conversations.data ?? []).reduce((sum, c) => sum + c.unreadCount, 0),
   };
-}
-
-function SideLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
-  return (
-    <NavLink
-      to={item.to}
-      onClick={onNavigate}
-      className={({ isActive }) =>
-        cn(
-          'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition',
-          isActive ? 'bg-brand-600 text-white shadow-sm' : 'text-ink-300 hover:bg-white/8 hover:text-white',
-        )
-      }
-    >
-      <item.icon className="size-5 shrink-0" aria-hidden />
-      <span className="flex-1">{item.label}</span>
-      {item.badge ? (
-        <span
-          className="rounded-full bg-coral-500 px-1.5 py-0.5 text-[11px] leading-none font-bold text-white"
-          aria-label={`${item.badge} unread`}
-        >
-          {item.badge > 99 ? '99+' : item.badge}
-        </span>
-      ) : null}
-    </NavLink>
-  );
 }
 
 /** Prompts unverified users and tells them truthfully where the verification link went. */
@@ -143,6 +115,7 @@ function UserMenu() {
   }, [open]);
   const items = [
     { to: '/profile', label: 'My profile', icon: UserRound },
+    { to: '/matches', label: 'Matches', icon: Heart },
     { to: '/saved', label: 'Saved', icon: Bookmark },
     { to: '/settings', label: 'Settings', icon: Settings },
     ...(me.role === 'ADMIN' ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
@@ -155,7 +128,7 @@ function UserMenu() {
         aria-expanded={open}
         aria-label="Account menu"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full p-0.5 pr-3 transition hover:bg-ink-100"
+        className="flex items-center gap-2 rounded-full p-1 pr-3 transition hover:bg-ink-900/6"
       >
         <Avatar user={me} size="sm" />
         <span className="hidden max-w-32 truncate text-sm font-semibold text-ink-800 sm:block">
@@ -165,7 +138,7 @@ function UserMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-56 animate-rise rounded-2xl border border-ink-100 bg-white p-1.5 shadow-lift"
+          className="absolute right-0 z-50 mt-3 w-60 origin-top-right animate-pop rounded-3xl bg-white p-2 shadow-lift ring-1 ring-black/5"
         >
           <div className="border-b border-ink-100 px-3 py-2.5">
             <p className="truncate text-sm font-semibold text-ink-950">{me.name}</p>
@@ -206,93 +179,68 @@ export function AppLayout() {
   const me = useMe();
   const badges = useBadges();
   const location = useLocation();
-  const [drawer, setDrawer] = useState(false);
-  useEffect(() => setDrawer(false), [location.pathname]);
+  const isChat = location.pathname.startsWith('/chat/');
 
-  const primary: NavItem[] = [
+  const nav: NavItem[] = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/explore', label: 'Explore', icon: Compass },
-    { to: '/trips', label: 'My trips', icon: Map },
+    { to: '/trips', label: 'Trips', icon: Map },
     { to: '/unknown-duo', label: 'Unknown Duo', icon: Sparkles },
     { to: '/matches', label: 'Matches', icon: Heart },
     { to: '/chat', label: 'Chat', icon: MessageCircle, badge: badges.messages },
-    { to: '/notifications', label: 'Notifications', icon: Bell, badge: badges.notifications },
-    { to: '/saved', label: 'Saved', icon: Bookmark },
   ];
-  const secondary: NavItem[] = [
-    { to: '/profile', label: 'Profile', icon: UserRound },
-    { to: '/settings', label: 'Settings', icon: Settings },
-    ...(me.role === 'ADMIN' ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
-  ];
-  const tabs: NavItem[] = [primary[0]!, primary[1]!, primary[3]!, primary[5]!, primary[2]!];
-  const isChat = location.pathname.startsWith('/chat/');
-
-  const sidebar = (onNavigate?: () => void) => (
-    <>
-      <nav aria-label="Primary" className="flex-1 space-y-1 overflow-y-auto px-3">
-        {primary.map((item) => (
-          <SideLink key={item.to} item={item} onNavigate={onNavigate} />
-        ))}
-      </nav>
-      <nav aria-label="Account" className="space-y-1 border-t border-white/10 px-3 pt-4 pb-5">
-        {secondary.map((item) => (
-          <SideLink key={item.to} item={item} onNavigate={onNavigate} />
-        ))}
-      </nav>
-    </>
-  );
+  const dock: NavItem[] = [nav[0]!, nav[1]!, { ...nav[3]!, label: 'Duo' }, nav[5]!, nav[2]!];
 
   return (
-    <div className="min-h-dvh lg:pl-64">
+    <div className="min-h-dvh">
       <SkipLink />
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-ink-950 lg:flex">
-        <div className="px-5 pt-6 pb-7">
-          <Logo to="/dashboard" light />
-        </div>
-        {sidebar()}
-      </aside>
-
-      {/* Mobile drawer */}
-      {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            aria-label="Close menu"
-            className="absolute inset-0 animate-fade-in bg-ink-950/60"
-            onClick={() => setDrawer(false)}
-          />
-          <aside className="relative flex h-full w-72 max-w-[85%] animate-fade-in flex-col bg-ink-950">
-            <div className="flex items-center justify-between px-5 pt-5 pb-6">
-              <Logo to="/dashboard" light />
-              <IconButton label="Close menu" tone="onDark" onClick={() => setDrawer(false)}>
-                <X className="size-5" aria-hidden />
-              </IconButton>
-            </div>
-            {sidebar(() => setDrawer(false))}
-          </aside>
-        </div>
-      )}
-
-      <header className="sticky top-0 z-30 border-b border-ink-100/80 bg-sand-50/90 backdrop-blur">
-        <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-2 lg:hidden">
-            <IconButton label="Open menu" onClick={() => setDrawer(true)}>
-              <Menu className="size-5" aria-hidden />
-            </IconButton>
-            <Logo to="/dashboard" />
-          </div>
-          <p className="hidden text-sm text-ink-500 lg:block">Plan solo. Explore together.</p>
-          <div className="flex items-center gap-1.5">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:pt-4">
+        <div className="glass pointer-events-auto mx-auto flex h-14 w-full max-w-6xl items-center gap-4 rounded-full pr-2 pl-5">
+          <Logo to="/dashboard" />
+          <nav aria-label="Primary" className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'relative flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-300',
+                    isActive
+                      ? 'bg-ink-900 text-white shadow-[0_6px_18px_-8px_rgb(0_0_0/0.6)]'
+                      : 'text-ink-600 hover:bg-ink-900/6 hover:text-ink-900',
+                  )
+                }
+              >
+                {item.label}
+                {item.badge ? (
+                  <span
+                    className="bg-sunrise rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold text-white"
+                    aria-label={`${item.badge} unread`}
+                  >
+                    {item.badge > 99 ? '99+' : item.badge}
+                  </span>
+                ) : null}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+            {me.role === 'ADMIN' && (
+              <Link
+                to="/admin"
+                className="mr-1 hidden rounded-full bg-ink-900/6 px-3 py-1.5 text-xs font-semibold text-ink-700 transition hover:bg-ink-900 hover:text-white sm:block"
+              >
+                Admin
+              </Link>
+            )}
             <Link
               to="/notifications"
               aria-label={badges.notifications ? `Notifications, ${badges.notifications} unread` : 'Notifications'}
-              className="relative inline-flex size-10 items-center justify-center rounded-full text-ink-600 transition hover:bg-ink-100 hover:text-ink-900"
+              className="relative inline-flex size-10 items-center justify-center rounded-full text-ink-600 transition hover:bg-ink-900/6 hover:text-ink-900"
             >
               <Bell className="size-5" aria-hidden />
               {badges.notifications > 0 && (
                 <span
-                  className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-coral-500 ring-2 ring-sand-50"
+                  className="bg-sunrise absolute top-2 right-2 size-2.5 rounded-full ring-2 ring-white"
                   aria-hidden
                 />
               )}
@@ -302,39 +250,41 @@ export function AppLayout() {
         </div>
       </header>
 
+      {/* Each navigation replays a soft entrance so pages feel like they arrive. */}
       <main
         id="main"
+        key={location.pathname}
         className={cn(
-          'mx-auto w-full max-w-6xl px-4 pt-7 sm:px-6 lg:px-10',
-          isChat ? 'pb-24 lg:pb-8' : 'pb-28 lg:pb-16',
+          'mx-auto w-full max-w-6xl animate-rise px-5 pt-28 sm:px-8',
+          isChat ? 'pb-28 lg:pb-10' : 'pb-36 lg:pb-24',
         )}
       >
         <VerifyBanner />
         <Outlet />
       </main>
 
-      {/* Mobile bottom tab bar */}
+      {/* Mobile: a floating dock instead of a full-width tab bar */}
       <nav
         aria-label="Quick navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-5">
-          {tabs.map((item) => (
+        <ul className="mx-auto grid max-w-md grid-cols-5 border border-white/10 bg-ink-900/92 backdrop-blur-xl rounded-[1.6rem] p-1.5 shadow-lift">
+          {dock.map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold',
-                    isActive ? 'text-brand-700' : 'text-ink-500',
+                    'relative flex flex-col items-center gap-1 rounded-[1.2rem] py-2 text-[10.5px] font-semibold transition-all duration-300',
+                    isActive ? 'bg-white text-ink-900' : 'text-white/70',
                   )
                 }
               >
                 <item.icon className="size-5" aria-hidden />
-                {{ 'My trips': 'Trips', 'Unknown Duo': 'Duo' }[item.label] ?? item.label}
+                {item.label}
                 {item.badge ? (
                   <span
-                    className="absolute top-1.5 left-1/2 ml-2 size-2.5 rounded-full bg-coral-500 ring-2 ring-white"
+                    className="absolute top-1.5 left-1/2 ml-2 size-2.5 rounded-full bg-coral-500 ring-2 ring-ink-950"
                     aria-label={`${item.badge} unread`}
                   />
                 ) : null}

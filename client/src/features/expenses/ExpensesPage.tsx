@@ -80,7 +80,7 @@ function CurrencyBlock({
   const mine = block.balances[myId] ?? 0;
   return (
     <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink-100 bg-sand-100/60 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink-900/8 bg-sand-100/60 px-5 py-4 sm:px-6">
         <div>
           <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Total spent in {block.currency}</p>
           <p className="text-2xl font-bold text-ink-950">{money(block.totalMinor, block.currency)}</p>
@@ -150,7 +150,7 @@ function CurrencyBlock({
           </tbody>
         </table>
       </div>
-      <div className="border-t border-ink-100 px-5 py-4 sm:px-6">
+      <div className="border-t border-ink-900/8 px-5 py-4 sm:px-6">
         <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-950">
           <Scale className="size-4 text-brand-700" aria-hidden />
           Suggested settlements
@@ -207,7 +207,7 @@ function ExpenseRow({
   const myShare = e.shares.find((s) => s.user === myId);
   const settled = e.settlementStatus === 'SETTLED';
   return (
-    <li className={cn('rounded-2xl border border-ink-100 bg-white p-4', settled && 'bg-ink-50/60')}>
+    <li className={cn('rounded-2xl border border-ink-900/8 bg-white p-4', settled && 'bg-ink-50/60')}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -235,7 +235,7 @@ function ExpenseRow({
         </div>
       </div>
       {!readOnly && (
-        <div className="mt-3 flex flex-wrap items-center justify-end gap-1 border-t border-ink-100 pt-2">
+        <div className="mt-3 flex flex-wrap items-center justify-end gap-1 border-t border-ink-900/8 pt-2">
           <Button
             variant="ghost"
             size="sm"
@@ -389,8 +389,8 @@ export default function ExpensesPage() {
         </Notice>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-8 lg:col-span-2">
+      <div className="stagger grid gap-6 lg:grid-cols-3">
+        <div className="min-w-0 space-y-8 lg:col-span-2">
           <section aria-labelledby="balances-heading">
             <h2 id="balances-heading" className="mb-3 flex items-center gap-2 text-lg font-semibold">
               <CircleDollarSign className="size-5 text-brand-700" aria-hidden />

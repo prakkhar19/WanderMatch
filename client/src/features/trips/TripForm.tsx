@@ -203,13 +203,15 @@ export function TripForm({
         <Card className="p-5 sm:p-6">
           <fieldset>
             <legend className="mb-3 text-lg font-semibold">What kind of trip is this?</legend>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="stagger grid gap-3 sm:grid-cols-3">
               {TYPES.map((t) => (
                 <label
                   key={t.value}
                   className={cn(
                     'relative flex cursor-pointer flex-col gap-1.5 rounded-2xl border-2 p-4 transition',
-                    type === t.value ? 'border-brand-600 bg-brand-50' : 'border-ink-100 bg-white hover:border-ink-300',
+                    type === t.value
+                      ? 'border-brand-600 bg-brand-50'
+                      : 'border-ink-900/8 bg-white hover:border-ink-300',
                   )}
                 >
                   <input type="radio" value={t.value} className="peer sr-only" {...register('type')} />
@@ -262,7 +264,7 @@ export function TripForm({
               error={errors.title?.message}
               {...register('title')}
             />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="stagger grid gap-5 sm:grid-cols-2">
               <TextField
                 label="Destination"
                 placeholder="City, region or place"
@@ -305,7 +307,7 @@ export function TripForm({
 
           <Card className="space-y-5 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Budget and group</h2>
-            <div className="grid gap-5 sm:grid-cols-3">
+            <div className="stagger grid gap-5 sm:grid-cols-3">
               <TextField
                 label="Budget per person"
                 optional
@@ -344,7 +346,7 @@ export function TripForm({
 
           <Card className="space-y-5 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Style and preferences</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="stagger grid gap-5 sm:grid-cols-2">
               <SelectField
                 label="Travel style"
                 optional
@@ -380,7 +382,7 @@ export function TripForm({
           {!duoTrip && (
             <Card className="space-y-5 p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Who can see it</h2>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="stagger grid gap-5 sm:grid-cols-2">
                 <SelectField
                   label="Visibility"
                   options={[

@@ -12,30 +12,40 @@ export function MatchCard({ match }: { match: MatchDTO }) {
   const left = timeLeft(match.expiresAt);
   const waiting = open && match.myDecision === 'ACCEPTED';
   return (
-    <Card className="p-5 sm:p-6">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-        <div className="flex flex-1 items-start gap-4">
+    <Card className="hover-lift relative overflow-hidden">
+      <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:p-8">
+        <div className="flex flex-1 items-start gap-5">
           <Avatar user={match.partner} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-semibold">
-                <Link to={`/matches/${match.id}`} className="hover:text-brand-700">
-                  {match.partner.name}
-                </Link>
-              </h3>
               <Badge tone={MATCH_TONE[match.status]}>{MATCH_STATUS_LABELS[match.status]}</Badge>
             </div>
-            <p className="mt-1 text-sm text-ink-600">
-              {match.partnerRequest.destination}, {match.partnerRequest.country} ·{' '}
-              {formatDateRange(match.partnerRequest.startDate, match.partnerRequest.endDate)}
-            </p>
-            <Explanations items={match.compatibility.explanations.slice(0, 3)} className="mt-3" />
+            <h3 className="mt-2 font-display text-3xl leading-tight font-bold">
+              <Link to={`/matches/${match.id}`} className="transition-colors hover:text-brand-600">
+                {match.partner.name}
+              </Link>
+            </h3>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+              <div>
+                <dt className="ticket-label">Destination</dt>
+                <dd className="mt-0.5 text-[15px] font-semibold text-ink-900">
+                  {match.partnerRequest.destination}, {match.partnerRequest.country}
+                </dd>
+              </div>
+              <div>
+                <dt className="ticket-label">Their dates</dt>
+                <dd className="font-data mt-0.5 text-[15px] font-semibold text-ink-900">
+                  {formatDateRange(match.partnerRequest.startDate, match.partnerRequest.endDate)}
+                </dd>
+              </div>
+            </dl>
+            <Explanations items={match.compatibility.explanations.slice(0, 3)} className="mt-5" />
           </div>
         </div>
         <ScoreRing score={match.compatibility.score} />
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-ink-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 bg-sand-100/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="text-sm text-ink-600">
           {canDecide(match) && (
             <p className="flex items-center gap-1.5">

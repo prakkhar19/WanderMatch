@@ -160,7 +160,7 @@ export default function AdminUsersPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-display text-3xl font-semibold">Users</h1>
+      <h1 className="mb-6 font-display text-3xl font-bold">Users</h1>
       <FilterBar>
         <TextField
           label="Search users"

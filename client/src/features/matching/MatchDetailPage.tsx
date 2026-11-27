@@ -186,7 +186,7 @@ export default function MatchDetailPage() {
         </div>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+      <div className="stagger grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-6">
           <Card className="p-5 sm:p-6">
             <div className="flex items-start gap-4">
@@ -226,7 +226,7 @@ export default function MatchDetailPage() {
             )}
           </Card>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="stagger grid gap-6 sm:grid-cols-2">
             <Card className="p-5">
               <h2 className="mb-3 text-sm font-bold tracking-wide text-ink-500 uppercase">Your trip</h2>
               <RequestFacts r={match.myRequest} />
@@ -266,7 +266,7 @@ export default function MatchDetailPage() {
 
           <Card className="p-5 sm:p-6">
             <h2 className="mb-4 text-lg font-semibold">Timeline</h2>
-            <ol className="space-y-4 border-l-2 border-ink-100 pl-5">
+            <ol className="space-y-4 border-l-2 border-ink-900/8 pl-5">
               {match.history.map((h, i) => (
                 <li key={`${h.at}-${i}`} className="relative">
                   <span

@@ -139,8 +139,8 @@ function DestinationsTab() {
 
   return (
     <div>
-      <div className="mb-6 space-y-4 rounded-[var(--radius-card)] border border-ink-100 bg-white p-4 shadow-card sm:p-5">
-        <div className="grid gap-4 md:grid-cols-[1fr_14rem]">
+      <div className="mb-6 space-y-4 rounded-[var(--radius-card)] border border-ink-900/8 bg-white p-4 shadow-card sm:p-5">
+        <div className="stagger grid gap-4 md:grid-cols-[1fr_14rem]">
           <SearchBox
             value={f.get('q')}
             onChange={(q) => f.set({ q })}
@@ -185,7 +185,7 @@ function DestinationsTab() {
             Recommended for you
           </h2>
           <p className="mb-4 text-sm text-ink-600">Based on the interests in your profile.</p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recommended.data.slice(0, 3).map((d) => (
               <DestinationCard key={d.id} destination={d} />
             ))}
@@ -221,7 +221,7 @@ function DestinationsTab() {
           />
         ) : (
           <>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {list.data!.items.map((d) => (
                 <DestinationCard key={d.id} destination={d} />
               ))}
@@ -285,7 +285,7 @@ function TripsTab() {
 
   return (
     <div>
-      <div className="mb-6 rounded-[var(--radius-card)] border border-ink-100 bg-white p-4 shadow-card sm:p-5">
+      <div className="mb-6 rounded-[var(--radius-card)] border border-ink-900/8 bg-white p-4 shadow-card sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="flex-1">
             <SearchBox
@@ -307,8 +307,8 @@ function TripsTab() {
           </Button>
         </div>
         {showFilters && (
-          <div id="trip-filters" className="mt-5 animate-fade-in space-y-5 border-t border-ink-100 pt-5">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div id="trip-filters" className="mt-5 animate-fade-in space-y-5 border-t border-ink-900/8 pt-5">
+            <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <CountrySelect value={f.get('country')} onChange={(country) => f.set({ country })} />
               <TextField
                 label="Travelling from"
@@ -415,7 +415,8 @@ function TripsTab() {
         />
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="sr-only">Public trips</h2>
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {list.data!.items.map((t) => (
               <TripCard key={t.id} trip={t} />
             ))}

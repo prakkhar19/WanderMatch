@@ -77,7 +77,7 @@ function Detail({ report, onClose }: { report: ReportDTO; onClose: () => void })
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="stagger grid gap-4 sm:grid-cols-2">
           <Card className="p-4 text-sm shadow-none">
             <p className="mb-1 text-xs font-bold tracking-wide text-ink-500 uppercase">Reporter</p>
             <p className="font-semibold text-ink-950">{current.reporter.name}</p>
@@ -110,7 +110,7 @@ function Detail({ report, onClose }: { report: ReportDTO; onClose: () => void })
           </Card>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-100 px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-900/8 px-4 py-3 text-sm">
           <span className="text-ink-700">
             {current.assignedTo ? `Assigned to ${mine ? 'you' : current.assignedTo.name}` : 'Unassigned'}
           </span>
@@ -160,7 +160,7 @@ function Detail({ report, onClose }: { report: ReportDTO; onClose: () => void })
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-ink-100 pt-5">
+        <div className="space-y-3 border-t border-ink-900/8 pt-5">
           <h3 className="text-sm font-semibold text-ink-900">Status</h3>
           <SelectField
             label="Report status"
@@ -215,7 +215,7 @@ export default function AdminReportsPage() {
 
   return (
     <>
-      <h1 className="mb-6 font-display text-3xl font-semibold">Reports</h1>
+      <h1 className="mb-6 font-display text-3xl font-bold">Reports</h1>
       <div className="mb-5 max-w-xs">
         <SelectField
           label="Report status"

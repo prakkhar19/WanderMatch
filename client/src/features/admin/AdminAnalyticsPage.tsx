@@ -18,9 +18,9 @@ export default function AdminAnalyticsPage() {
   const a = query.data;
   return (
     <>
-      <h1 className="mb-2 font-display text-3xl font-semibold">Analytics</h1>
+      <h1 className="mb-2 font-display text-3xl font-bold">Analytics</h1>
       <p className="mb-6 text-sm text-ink-600">Live counts from the database. Nothing here is sampled or estimated.</p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="stagger grid gap-4 sm:grid-cols-2">
         <StatCard
           label="Average compatibility score"
           value={a.averageMatchScore != null ? `${a.averageMatchScore}%` : '—'}

@@ -7,20 +7,20 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'dan
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-55 active:scale-[0.98]';
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] select-none disabled:cursor-not-allowed disabled:opacity-45 hover:scale-[1.03] active:scale-[0.97] disabled:hover:scale-100';
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700',
-  secondary: 'bg-ink-900 text-white shadow-sm hover:bg-ink-800',
-  outline: 'border border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:bg-ink-50',
-  ghost: 'text-ink-700 hover:bg-ink-100',
-  danger: 'bg-red-600 text-white shadow-sm hover:bg-red-700',
-  coral: 'bg-coral-600 text-white shadow-sm hover:bg-coral-700',
-  white: 'bg-white text-ink-900 shadow-sm hover:bg-sand-100',
+  primary: 'bg-ink-900 text-white shadow-[0_8px_24px_-10px_rgb(0_0_0/0.5)] hover:bg-ink-950',
+  secondary: 'bg-brand-600 text-white shadow-[0_8px_24px_-10px_rgb(0_113_227/0.7)] hover:bg-brand-500',
+  outline: 'bg-white text-ink-900 ring-1 ring-inset ring-ink-900/12 hover:ring-ink-900/30',
+  ghost: 'text-ink-700 hover:bg-ink-900/6 hover:text-ink-900 hover:scale-100',
+  danger: 'bg-red-600 text-white hover:bg-red-700',
+  coral: 'bg-coral-600 text-white hover:bg-coral-700',
+  white: 'bg-white text-ink-900 shadow-[0_8px_30px_-10px_rgb(0_0_0/0.45)] hover:bg-white',
 };
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-sm',
-  md: 'h-11 px-5 text-sm',
-  lg: 'h-12 px-7 text-base',
+  sm: 'h-9 px-4 text-[13px]',
+  md: 'h-11 px-6 text-sm',
+  lg: 'h-[3.25rem] px-8 text-[15px]',
 };
 
 export const buttonClass = (variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string) =>

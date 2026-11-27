@@ -22,16 +22,21 @@ export function AuthShell({
   return (
     <div className="container-page grid items-stretch gap-10 py-10 lg:grid-cols-2 lg:py-16">
       <div className="mx-auto flex w-full max-w-md flex-col justify-center">
-        <h1 className="font-display text-4xl font-semibold">{title}</h1>
+        <h1 className="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{title}</h1>
         {subtitle && <p className="mt-3 leading-7 text-ink-600">{subtitle}</p>}
         <div className="mt-8">{children}</div>
         {footer && <div className="mt-7 text-sm text-ink-600">{footer}</div>}
       </div>
-      <div className="relative hidden overflow-hidden rounded-[2rem] lg:block">
-        <SafeImage src={image.src} alt={image.alt} className="absolute inset-0 size-full" />
+      <div className="relative hidden overflow-hidden rounded-[2.5rem] lg:block">
+        <SafeImage
+          src={image.src}
+          alt={image.alt}
+          className="absolute inset-0 size-full"
+          imgClassName="animate-kenburns"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" aria-hidden />
         <blockquote className="absolute inset-x-0 bottom-0 p-9">
-          <p className="font-display text-3xl leading-snug font-semibold text-white">
+          <p className="font-display text-4xl leading-[1.02] font-bold text-white">
             Plan solo. Explore together. Discover your next travel buddy.
           </p>
         </blockquote>

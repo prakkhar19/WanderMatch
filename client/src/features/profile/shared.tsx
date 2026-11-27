@@ -269,7 +269,7 @@ export function AboutSection({ draft, set, errors }: SectionProps) {
         hint={`${draft.bio.length}/${LIMITS.bioMax} — a line or two about how you like to travel.`}
         onChange={(e) => set('bio', e.target.value)}
       />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="stagger grid gap-5 sm:grid-cols-2">
         <TextField
           label="City"
           optional
@@ -340,7 +340,7 @@ export function StyleSection({ draft, set, errors }: SectionProps) {
         onChange={(v) => set('travelStyle', v[0] ?? '')}
         error={errors.travelStyle}
       />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="stagger grid gap-5 sm:grid-cols-2">
         <SelectField
           label="Preferred trip length"
           optional
@@ -388,7 +388,7 @@ export function BudgetSection({ draft, set, errors }: SectionProps) {
         onChange={(e) => set('currency', e.target.value as CurrencyCode)}
         hint="Used as your default for budgets and new trips."
       />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="stagger grid gap-5 sm:grid-cols-2">
         <TextField
           label="Typical trip budget — from"
           optional

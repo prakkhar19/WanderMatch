@@ -50,7 +50,8 @@ export default function SavedPage() {
               action={<ButtonLink to="/explore?tab=trips">Browse public trips</ButtonLink>}
             />
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <h2 className="sr-only">Saved trips</h2>
               {trips.data!.map((t) => (
                 <TripCard key={t.id} trip={t} />
               ))}
@@ -64,7 +65,7 @@ export default function SavedPage() {
             action={<ButtonLink to="/explore">Explore destinations</ButtonLink>}
           />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {destinations.data!.map((d) => (
               <DestinationCard key={d.id} destination={d} />
             ))}

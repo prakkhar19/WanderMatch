@@ -84,7 +84,7 @@ export default function ProfileEditPage() {
       >
         <Card className="p-6 sm:p-8">
           <h2 className="mb-6 text-lg font-semibold">About you</h2>
-          <div className="mb-7 border-b border-ink-100 pb-7">
+          <div className="mb-7 border-b border-ink-900/8 pb-7">
             <AvatarUploader />
           </div>
           <AboutSection {...section} />
